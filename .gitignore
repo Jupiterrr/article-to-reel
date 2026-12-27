@@ -1,0 +1,36 @@
+node_modules/
+
+# Build output
+dist/
+.output/
+
+# Results of eval runs, may quote private articles
+evals/output/
+
+# Rounds of the human eval: Reels, comments and media from articles behind the paywall
+/evals/rounds/
+
+# Generated caches
+.tanstack/
+.nitro/
+.vite/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# System files and logs
+.DS_Store
+*.log
+
+# Recreated Reels for our own review: photos and texts of others, never submit
+local/
+
+# The SQLite database, and the files of the fake S3 client: PDFs, pictures and voices
+/__data__/*
+!/__data__/.gitkeep
+*.db
+*.db-shm
+*.db-wal

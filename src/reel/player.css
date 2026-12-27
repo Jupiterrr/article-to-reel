@@ -1,0 +1,857 @@
+/* The Pioneer look for a 1080 x 1920 px Reel. Text stays between y 268 and 1420 and clear of
+   Instagram's buttons on the right. */
+:root {
+  --purple: #6622c3;
+  --purple-mid: #491296;
+  --purple-deep: #2c0066;
+  --lilac: #f9edfe;
+  --lavender: #bd85ff;
+  --ice: #c5dbfd;
+  --red: #ff3c50;
+  --ink: #1f1f1f;
+  --sans: 'Outfit Variable', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Source Serif 4 Variable', Georgia, serif;
+  /* What another publisher's look may replace as well. */
+  --ground: linear-gradient(90deg, #6522c3, var(--purple-mid) 50%, #2e0168);
+  --ground-even: linear-gradient(270deg, #6522c3, var(--purple-mid) 50%, #2e0168);
+  --shade: 20 0 50;
+  --shade-alpha: 0.88;
+  --box: var(--purple);
+  --box-text: #fff;
+  --box-shadow: none;
+  --box-font: var(--sans);
+  --label-box: none;
+  --label-font: italic 700 44px var(--serif);
+  --highlight: var(--ice);
+  --subtitle-box: transparent;
+  --subtitle-text: #fff;
+  --spoken: var(--purple);
+  --name-font: var(--sans);
+  --text-align: left;
+  --text-side: 160px;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  background: var(--purple-deep);
+}
+#root {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--purple-deep);
+  font-family: var(--sans);
+  font-weight: 700;
+  color: #fff;
+}
+.clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ground {
+  position: absolute;
+  inset: 0;
+  background: var(--ground);
+}
+.clip:nth-of-type(even) .ground {
+  background: var(--ground-even);
+}
+.lilac {
+  color: var(--purple-mid);
+}
+.clip.lilac .ground {
+  background: var(--lilac);
+}
+.clip.black .ground {
+  background: #0a0a0a;
+}
+
+/* Pictures */
+.photo {
+  position: absolute;
+  overflow: hidden;
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.full .photo {
+  inset: 0;
+}
+.half .photo {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 864px;
+}
+.half.text-top .photo {
+  top: 960px;
+  height: 960px;
+}
+.card .photo {
+  left: 108px;
+  right: 108px;
+  top: 300px;
+  height: 600px;
+}
+.card.text-top .photo {
+  top: 800px;
+}
+.has-place.card.text-bottom .photo {
+  top: 390px;
+  height: 540px;
+}
+.cut-out .photo {
+  left: 90px;
+  right: 90px;
+  bottom: 250px;
+  height: 1000px;
+}
+.cut-out .photo img {
+  object-fit: contain;
+  object-position: bottom !important;
+}
+.round .photo {
+  left: 295px;
+  top: 440px;
+  width: 490px;
+  height: 490px;
+  border: 6px solid #fff;
+  border-radius: 50%;
+}
+.behind {
+  position: absolute;
+  inset: -60px;
+  width: 1200px;
+  height: 2040px;
+  object-fit: cover;
+  filter: blur(40px) brightness(0.45);
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 32%, rgb(var(--shade) / var(--shade-alpha)) 72%);
+}
+.text-top .shade {
+  background: linear-gradient(rgb(var(--shade) / var(--shade-alpha)) 28%, transparent 68%);
+}
+.dimmed .shade {
+  background: rgb(var(--shade) / 0.76);
+}
+.credit {
+  position: absolute;
+  right: 22px;
+  bottom: 580px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 400 28px var(--serif);
+  color: rgb(255 255 255 / 0.8);
+}
+/* Each credit belongs to its own picture: the upper one ends above the middle. */
+.type-two-pictures > .credit {
+  bottom: 1000px;
+}
+/* Below the picture, because the labels are on its right. */
+.labelled .credit {
+  right: auto;
+  left: 0;
+  bottom: -46px;
+  writing-mode: horizontal-tb;
+  transform: none;
+  color: inherit;
+  opacity: 0.8;
+}
+.ring {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+  overflow: visible;
+}
+.ring circle {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 9;
+  stroke-dasharray: 100;
+}
+
+/* Text */
+.text {
+  position: absolute;
+  left: 86px;
+  right: var(--text-side);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  text-align: var(--text-align);
+}
+.leaves .text {
+  clip-path: inset(-20%);
+}
+.text-bottom .text {
+  bottom: 500px;
+}
+.text-top .text {
+  top: 280px;
+}
+/* The feed cuts off everything above 285px of the still image. */
+.type-opener.text-top .text {
+  top: 340px;
+}
+.has-place.text-top .text {
+  top: 400px;
+}
+/* Leaves room for the subtitles. */
+.spoken-over.text-bottom .text {
+  bottom: 780px;
+}
+.half.text-bottom .text {
+  top: 960px;
+  bottom: auto;
+}
+.card.text-bottom .text {
+  top: 960px;
+  bottom: auto;
+}
+.round.text-bottom .text {
+  left: 108px;
+  right: 108px;
+  top: 990px;
+  bottom: auto;
+  align-items: center;
+  text-align: center;
+}
+.round .mark {
+  display: none;
+}
+.has-stickers.text-bottom .text {
+  top: 1090px;
+  bottom: auto;
+}
+.main {
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+.w {
+  display: inline-block;
+}
+.label {
+  width: fit-content;
+  padding: 0 0.3em;
+  margin-left: -0.3em;
+  background: var(--label-box);
+  font: var(--label-font);
+}
+.small {
+  font: 400 46px/1.35 var(--serif);
+}
+.note {
+  position: absolute;
+  left: 86px;
+  bottom: 440px;
+  font: 400 34px var(--serif);
+  opacity: 0.85;
+}
+
+/* Keyword */
+em {
+  font-style: normal;
+  position: relative;
+}
+em.serif,
+em.serif-underline,
+em.box {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.own-line em.serif,
+.own-line em.serif-underline,
+.own-line em.box {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+em.serif-underline {
+  padding-bottom: 0.16em;
+}
+em.box {
+  padding: 0 0.14em 0.08em;
+  margin: 0.06em 0 0.06em -0.14em;
+  background: var(--purple);
+  color: #fff;
+}
+.on-colour em.box {
+  background: #fff;
+  color: var(--purple);
+}
+.lilac.on-colour em.box {
+  background: var(--purple);
+  color: #fff;
+}
+.main.lighter {
+  font-weight: 400;
+}
+em.bold {
+  font-weight: 800;
+  font-size: 1.3em;
+}
+em.colour {
+  color: var(--highlight);
+}
+em.marker {
+  padding: 0 0.12em;
+  margin: 0 0.02em 0 -0.06em;
+  background: linear-gradient(var(--ice), var(--ice)) no-repeat left / 100% 100%;
+  -webkit-box-decoration-break: clone;
+}
+.underline {
+  position: absolute;
+  left: 0;
+  bottom: -0.02em;
+  width: 100%;
+  height: 24px;
+  overflow: visible;
+}
+.underline path {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+}
+.lilac .underline path {
+  stroke: var(--lavender);
+}
+.swap {
+  white-space: nowrap;
+  display: inline-grid;
+}
+.swap > * {
+  grid-area: 1 / 1;
+}
+
+/* Text in boxes */
+.typed .w {
+  font-family: var(--box-font);
+  padding: 0.04em 0.16em 0.08em;
+  background: #fff;
+  /* Overlaps the word before, so no hairline gap is left. */
+  margin-left: -4px;
+  color: var(--ink);
+}
+.typed {
+  line-height: 1.2;
+  word-spacing: -0.33em;
+}
+.typed em,
+.line-and-box em {
+  color: var(--purple);
+}
+.lines {
+  padding: 0.04em 0.2em 0.1em;
+  background: var(--box);
+  color: var(--box-text);
+  box-shadow: var(--box-shadow);
+  -webkit-box-decoration-break: clone;
+}
+.line-boxes {
+  line-height: 1.32;
+}
+.gradient.on-colour .lines {
+  background: #fff;
+  color: var(--purple-mid);
+}
+.boxed {
+  position: relative;
+  width: fit-content;
+  padding-bottom: 10px;
+}
+.boxed .paper {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+}
+.boxed .rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  background: var(--lavender);
+  transform-origin: left;
+}
+.boxed .main {
+  position: relative;
+  padding: 28px 36px 32px;
+  color: var(--ink);
+}
+
+.headline-card {
+  padding: 40px 44px 48px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+}
+
+/* Place, stickers and voice-over */
+.place {
+  position: absolute;
+  left: 86px;
+  top: 262px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-shadow: 0 2px 14px rgb(0 0 0 / 0.6);
+}
+.place svg {
+  width: 62px;
+  fill: var(--red);
+}
+.place b,
+.place span {
+  display: block;
+  font-size: 40px;
+  line-height: 1.25;
+}
+.place span {
+  font-weight: 400;
+}
+.stickers {
+  position: absolute;
+  left: 86px;
+  right: 86px;
+  top: 620px;
+  height: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+.stickers img {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 460px;
+  height: 340px;
+  object-fit: contain;
+}
+
+/* Scene types */
+.type-steps .text,
+.type-end .text {
+  left: 108px;
+  top: 480px;
+  bottom: auto;
+  gap: 64px;
+}
+.type-steps .small {
+  font-size: 50px;
+}
+.type-number .text {
+  left: 86px;
+  right: 86px;
+  top: 460px;
+  bottom: auto;
+  align-items: center;
+  text-align: center;
+  gap: 48px;
+}
+.value {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.value small {
+  margin-left: 0.12em;
+  font-size: 0.42em;
+  letter-spacing: 0;
+}
+.type-number .main {
+  font-size: 62px;
+  max-width: 800px;
+}
+.mark {
+  height: 176px;
+  font: 800 400px/1 var(--sans);
+}
+.type-quote .text {
+  gap: 36px;
+}
+.type-quote.half .text {
+  top: 800px;
+}
+.name {
+  font: italic 700 48px/1.3 var(--serif);
+}
+.name span {
+  font-weight: 400;
+}
+.type-steps.half.text-top .text {
+  top: 268px;
+  gap: 40px;
+}
+.type-steps.half.text-bottom .text {
+  gap: 40px;
+}
+/* The cover of a Pioneer post: a centred headline or quote above the picture. */
+.half.text-top:is(.type-opener, .type-quote) .text {
+  right: 86px;
+  align-items: center;
+  text-align: center;
+}
+.type-quote.half.text-top .text {
+  top: 300px;
+  gap: 26px;
+}
+.type-steps.half .small {
+  font-size: 46px;
+}
+.half.text-top:is(.type-opener, .type-quote) .own-line em {
+  margin-inline: auto;
+}
+.type-quote.half.text-top .mark {
+  position: absolute;
+  left: -40px;
+  top: -40px;
+}
+.type-quote.half.text-top .main {
+  padding-top: 86px;
+}
+.type-quote.half.text-top .mark:first-child + .main {
+  padding-top: 150px;
+}
+.type-bar-chart .text {
+  top: 290px;
+  right: 110px;
+  bottom: auto;
+  gap: 44px;
+}
+.bars {
+  display: grid;
+  gap: 26px;
+}
+.bars p {
+  margin-bottom: 8px;
+  font: 400 38px var(--serif);
+}
+.bar {
+  position: relative;
+  height: 70px;
+  background: var(--lavender);
+  transform-origin: left;
+}
+.bar.highlight {
+  background: var(--red);
+}
+.amount {
+  position: absolute;
+  bottom: 0;
+  height: 70px;
+  padding: 0 18px;
+  font-size: 42px;
+  line-height: 70px;
+  white-space: nowrap;
+}
+.bars.many {
+  gap: 20px;
+}
+.bars.many > div {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  align-items: center;
+}
+.bars.many p {
+  margin: 0;
+}
+.bars.many .bar,
+.bars.many .amount {
+  height: 58px;
+  line-height: 58px;
+}
+.row {
+  position: relative;
+}
+.amount.inside {
+  color: var(--purple-deep);
+}
+.amount.before {
+  transform: translateX(-100%);
+}
+.highlight + .amount.inside {
+  color: #fff;
+}
+.type-list-item .text {
+  left: 108px;
+  top: 720px;
+  bottom: auto;
+}
+.type-list-item .digit {
+  position: absolute;
+  left: 24px;
+  top: 250px;
+  font: 800 440px/1 var(--sans);
+}
+.type-context .text {
+  left: 86px;
+  right: 110px;
+  top: 640px;
+  bottom: auto;
+  padding: 56px;
+  gap: 26px;
+  background: rgb(12 6 47 / 0.86);
+  color: #fff;
+}
+.type-context .label {
+  width: fit-content;
+  padding: 6px 18px;
+  font: 700 34px var(--sans);
+  background: var(--purple);
+}
+.type-context .note {
+  position: static;
+}
+.photo.second {
+  top: 960px !important;
+  height: 960px !important;
+}
+.type-two-pictures .photo {
+  height: 958px;
+}
+.type-two-pictures .text {
+  top: 960px;
+  right: 86px;
+  bottom: auto;
+  align-items: center;
+  padding: 36px 48px 44px;
+  text-align: center;
+  background: var(--purple);
+  transform: translateY(-50%);
+}
+.type-document .sheet {
+  position: absolute;
+  left: 108px;
+  right: 150px;
+  top: 420px;
+  padding: 72px 64px;
+  background: #fff;
+  color: var(--ink);
+}
+.type-document .sheet h2 {
+  margin-bottom: 40px;
+  font: 700 58px/1.15 var(--serif);
+}
+.type-document .sheet p {
+  font: 400 44px/1.5 var(--serif);
+}
+.type-document .note {
+  bottom: 440px;
+}
+.record {
+  position: absolute;
+  left: 86px;
+  top: 290px;
+  padding: 14px 26px;
+  border: 3px dashed;
+  font: 400 36px var(--sans);
+}
+.subtitle {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 1200px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0 14px;
+  background: var(--subtitle-box);
+  color: var(--subtitle-text);
+  text-align: center;
+  font-size: 60px;
+  line-height: 90px;
+  white-space: nowrap;
+}
+.subtitle .w {
+  position: relative;
+  padding: 0 10px;
+}
+.subtitle .spoken {
+  position: absolute;
+  inset: 6px 0;
+  background: var(--spoken);
+}
+.gradient.on-colour .subtitle .spoken {
+  background: var(--spoken-on-ground, #852dff);
+}
+.type-two-pictures .subtitle {
+  top: 915px;
+}
+.subtitle .w b {
+  position: relative;
+}
+.name-tag {
+  position: absolute;
+  left: 61px;
+  top: 1010px;
+}
+.name-tag p {
+  width: fit-content;
+  padding: 0 22px;
+  background: #fff;
+  color: var(--purple);
+  font: italic 400 43px/60px var(--serif);
+}
+.name-tag p:first-child {
+  margin-bottom: 8px;
+  background: var(--purple);
+  color: #fff;
+  font: 700 60px/94px var(--name-font);
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.15);
+}
+.round .name-tag {
+  left: 0;
+  right: 0;
+  top: 970px;
+}
+.round .name-tag p {
+  margin-inline: auto;
+}
+.type-labels .text {
+  top: 330px;
+  bottom: auto;
+  right: 110px;
+}
+.labelled {
+  position: absolute;
+  left: 90px;
+  top: 610px;
+}
+.labelled > img {
+  display: block;
+  max-width: 900px;
+  max-height: 780px;
+}
+.labelled svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.labelled path {
+  fill: none;
+  stroke: var(--box);
+  stroke-width: 0.8;
+  stroke-dasharray: 100;
+}
+.spot-label {
+  position: absolute;
+  left: min(78%, 560px);
+  width: 340px;
+  margin-top: -60px;
+  padding: 12px 20px 16px;
+  background: var(--box);
+  color: var(--box-text);
+  font-size: 38px;
+  line-height: 1.2;
+}
+.spot-label span {
+  display: block;
+  font-weight: 400;
+}
+.logo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 380px;
+  text-align: center;
+  font-size: 52px;
+  font-weight: 800;
+}
+.logo i {
+  font: italic 400 52px var(--serif);
+}
+.wipe-panel {
+  background: var(--purple);
+}
+
+/* A person: large and alone, or in the lower left corner in front of a picture */
+.presenter {
+  position: absolute;
+  left: 90px;
+  bottom: 0;
+  width: 900px;
+  height: 1140px;
+  overflow: visible;
+  filter: drop-shadow(0 0 40px rgb(20 0 50 / 0.55));
+}
+.has-person.full .presenter {
+  left: -30px;
+  width: 590px;
+  height: 747px;
+}
+.has-person .subtitle {
+  top: 1500px;
+  text-shadow: 0 0 16px rgb(20 0 50 / 0.9);
+}
+/* Below the face, above the subtitles. */
+.has-person:not(.full) .name-tag {
+  top: 1325px;
+}
+.script {
+  display: none;
+}
+.has-person.full .shade {
+  background: linear-gradient(transparent 40%, rgb(20 0 50 / 0.75) 85%);
+}
+.has-person.full .subtitle {
+  top: 1010px;
+  /* Readable on bright photos too. */
+  text-shadow:
+    0 0 12px rgb(20 0 50 / 0.9),
+    0 0 40px rgb(20 0 50 / 0.8);
+}
+.has-person.full .name-tag {
+  left: 500px;
+  top: 1290px;
+}
+.has-person.full .name-tag p:first-child {
+  font-size: 44px;
+  line-height: 70px;
+}
+.has-person.full .name-tag p {
+  font-size: 36px;
+  line-height: 52px;
+}
+.has-person.type-context .text {
+  top: 260px;
+}
+
+/* Two people talk to each other. */
+.person-half {
+  position: absolute;
+  inset: 0 0 50%;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.1);
+}
+.person-1 {
+  top: 50%;
+  bottom: 0;
+  background: rgb(0 0 0 / 0.2);
+}
+.person-half .presenter {
+  left: 200px;
+  bottom: -60px;
+  width: 680px;
+  height: 861px;
+}

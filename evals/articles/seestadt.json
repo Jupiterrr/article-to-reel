@@ -1,0 +1,22 @@
+{
+  "title": "Seestadt schaltet die Ampeln ab",
+  "blocks": [
+    { "id": "p1", "type": "paragraph", "text": "Vor einem Jahr hat Seestadt alle 84 Ampeln der Innenstadt abgeschaltet. Der Versuch sollte sechs Monate dauern. Er läuft noch immer." },
+    { "id": "img1", "type": "photo", "caption": "Kreuzung am Hafenmarkt in Seestadt, 02.12.2026", "credit": "Beispielbild", "width": 1134, "height": 756 },
+    { "id": "p2", "type": "paragraph", "text": "Bürgermeisterin Jana Brandt (parteilos) nennt den Versuch einen Erfolg. Die Opposition im Stadtrat spricht von einem Experiment auf Kosten der Schwächsten." },
+    { "id": "p3", "type": "heading", "text": "#1 Weniger Stau" },
+    { "id": "p4", "type": "paragraph", "text": "Autos stehen in der Innenstadt heute 18 Prozent kürzer im Stau als vor dem Versuch. Das zeigt eine Auswertung der Hochschule Seestadt. Außerhalb der Innenstadt hat sich nichts verändert." },
+    { "id": "img2", "type": "chart", "caption": "Weniger Stau. Durchschnittliche Zeit im Stau pro Fahrt in der Innenstadt, in Minuten", "credit": "", "width": 850, "height": 900 },
+    { "id": "p5", "type": "paragraph", "text": "Ob das allein an den Ampeln liegt, ist offen. Im selben Zeitraum hat die Stadt zwei Buslinien ausgebaut. „Wir sehen einen Zusammenhang, aber keinen Beweis“, sagt Verkehrsforscher Emil Sander." },
+    { "id": "p6", "type": "paragraph", "text": "Brandt beschreibt vor allem, wie sich der Umgang verändert habe:" },
+    { "id": "p7", "type": "quote", "text": "Die Leute schauen sich wieder an, statt auf ein rotes Licht zu starren." },
+    { "id": "p8", "type": "heading", "text": "#2 Streit um die Sicherheit" },
+    { "id": "p9", "type": "paragraph", "text": "Die Zahl der Unfälle sank von 212 auf 190. Unter den Verletzten waren jedoch elf Kinder, im Jahr davor waren es sieben. Die Polizei hält die Zahlen für zu klein, um daraus einen Trend abzulesen." },
+    { "id": "p10", "type": "paragraph", "text": "Die Initiative Sicherer Schulweg wirft der Stadt vor, die Zahlen zu verharmlosen. Laut der Initiative meiden viele Eltern die Innenstadt inzwischen. Die Stadt bestreitet das." },
+    { "id": "p11", "type": "paragraph", "text": "Vor drei Grundschulen sollen im Frühjahr wieder Ampeln in Betrieb gehen. Beschlossen ist das noch nicht." },
+    { "id": "p12", "type": "paragraph", "text": "Fazit: Seestadt hat gezeigt, dass eine Innenstadt ohne Ampeln funktionieren kann. Ob sie auch für alle sicher ist, muss die Stadt erst noch beweisen." },
+    { "id": "p13", "type": "heading", "text": "Teure Brötchen" },
+    { "id": "p14", "type": "paragraph", "text": "Ein Brötchen kostet in Seestadt im Schnitt 52 Cent, sechs Cent mehr als vor einem Jahr. Bäckermeister Ole Petersen macht dafür vor allem die gestiegenen Löhne verantwortlich, nicht den Weizenpreis." },
+    { "id": "img3", "type": "photo", "caption": "Bäckermeister Ole Petersen in seiner Backstube, 11.12.2026", "credit": "Beispielbild", "width": 1134, "height": 756 }
+  ]
+}

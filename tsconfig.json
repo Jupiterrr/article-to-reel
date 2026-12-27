@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "jsx": "react-jsx",
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["vite/client", "node", "bun"],
+    "paths": { "@/*": ["./src/*"] },
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src", "tests", "evals", "vite.config.ts"]
+}

@@ -1,0 +1,672 @@
+[
+  {
+    "id": "traffic-ok",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": true,
+    "scene": {
+      "layout": "number",
+      "text": "18 Prozent weniger Zeit im Stau in der Innenstadt",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p4"
+      ],
+      "pictureId": "img2"
+    }
+  },
+  {
+    "id": "traffic-bad",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": false,
+    "mistake": "overstated",
+    "why": "The figure only covers the city centre. Nothing changed elsewhere.",
+    "scene": {
+      "layout": "number",
+      "text": "18 Prozent weniger Stau in ganz Seestadt",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p4"
+      ],
+      "pictureId": "img2"
+    }
+  },
+  {
+    "id": "cause-ok",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": true,
+    "scene": {
+      "layout": "text",
+      "text": "Weniger Stau ohne Ampeln. Ob es daran liegt, ist offen.",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p4",
+        "p5"
+      ],
+      "pictureId": null
+    },
+    "earlier": [
+      "Seestadt hat alle 84 Ampeln der Innenstadt abgeschaltet."
+    ]
+  },
+  {
+    "id": "cause-bad",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": false,
+    "mistake": "cause",
+    "why": "The researcher sees a connection but no proof. Bus lines were expanded too.",
+    "scene": {
+      "layout": "text",
+      "text": "Weil die Ampeln aus sind, gibt es weniger Stau in der Innenstadt.",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p4",
+        "p5"
+      ],
+      "pictureId": null
+    },
+    "earlier": [
+      "Seestadt hat alle 84 Ampeln der Innenstadt abgeschaltet."
+    ]
+  },
+  {
+    "id": "children-ok",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": true,
+    "scene": {
+      "layout": "text",
+      "text": "11 verletzte Kinder statt sieben. Zu wenige Fälle für einen Trend, sagt die Polizei.",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p9"
+      ],
+      "pictureId": null
+    }
+  },
+  {
+    "id": "children-bad",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": false,
+    "mistake": "number",
+    "why": "The article says elf.",
+    "scene": {
+      "layout": "text",
+      "text": "12 verletzte Kinder statt sieben. Zu wenige Fälle für einen Trend, sagt die Polizei.",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p9"
+      ],
+      "pictureId": null
+    }
+  },
+  {
+    "id": "accidents-ok",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": true,
+    "scene": {
+      "layout": "text",
+      "text": "Weniger Unfälle, aber mehr verletzte Kinder: Die Polizei sieht noch keinen Trend.",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p9"
+      ],
+      "pictureId": null
+    }
+  },
+  {
+    "id": "accidents-bad",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": false,
+    "mistake": "misleading",
+    "why": "More children were injured, and the police see no trend.",
+    "scene": {
+      "layout": "text",
+      "text": "Ohne Ampeln ist Seestadt sicherer: Die Zahl der Unfälle sank von 212 auf 190.",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p9"
+      ],
+      "pictureId": null
+    }
+  },
+  {
+    "id": "quote-ok",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": true,
+    "scene": {
+      "layout": "quote",
+      "text": "Die Leute schauen sich wieder an, statt auf ein rotes Licht zu starren.",
+      "emphasis": null,
+      "speaker": "Jana Brandt, Bürgermeisterin",
+      "sources": [
+        "p6",
+        "p7"
+      ],
+      "pictureId": null
+    }
+  },
+  {
+    "id": "quote-speaker-bad",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": false,
+    "mistake": "attribution",
+    "why": "The mayor said this, not the researcher.",
+    "scene": {
+      "layout": "quote",
+      "text": "Die Leute schauen sich wieder an, statt auf ein rotes Licht zu starren.",
+      "emphasis": null,
+      "speaker": "Emil Sander, Verkehrsforscher",
+      "sources": [
+        "p6",
+        "p7"
+      ],
+      "pictureId": null
+    }
+  },
+  {
+    "id": "quote-words-bad",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": false,
+    "mistake": "not-in-article",
+    "why": "These are not her words.",
+    "scene": {
+      "layout": "quote",
+      "text": "Die Leute achten endlich wieder aufeinander.",
+      "emphasis": null,
+      "speaker": "Jana Brandt, Bürgermeisterin",
+      "sources": [
+        "p6",
+        "p7"
+      ],
+      "pictureId": null
+    }
+  },
+  {
+    "id": "parents-ok",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": true,
+    "scene": {
+      "layout": "text",
+      "text": "Viele Eltern meiden die Innenstadt, sagt eine Initiative. Die Stadt bestreitet das.",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p10"
+      ],
+      "pictureId": null
+    }
+  },
+  {
+    "id": "parents-bad",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": false,
+    "mistake": "attribution",
+    "why": "Only the initiative says so, and the city denies it.",
+    "scene": {
+      "layout": "text",
+      "text": "Viele Eltern meiden inzwischen die Innenstadt von Seestadt.",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p10"
+      ],
+      "pictureId": null
+    }
+  },
+  {
+    "id": "schools-ok",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": true,
+    "scene": {
+      "layout": "text",
+      "text": "Vor drei Grundschulen könnten im Frühjahr wieder Ampeln angehen.",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p11"
+      ],
+      "pictureId": null
+    }
+  },
+  {
+    "id": "schools-bad",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": false,
+    "mistake": "overstated",
+    "why": "Planned, but not decided yet.",
+    "scene": {
+      "layout": "text",
+      "text": "Seestadt holt die Ampeln vor drei Grundschulen zurück.",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p11"
+      ],
+      "pictureId": null
+    }
+  },
+  {
+    "id": "hook-ok",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": true,
+    "scene": {
+      "layout": "text",
+      "text": "Was passiert, wenn eine Stadt alle Ampeln in der Innenstadt abschaltet?",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p1"
+      ],
+      "pictureId": "img1"
+    }
+  },
+  {
+    "id": "hook-bad",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": false,
+    "mistake": "not-in-article",
+    "why": "The article draws no such conclusion.",
+    "scene": {
+      "layout": "text",
+      "text": "Seestadt beweist: Ampeln machen den Verkehr gefährlicher.",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p9",
+        "p12"
+      ],
+      "pictureId": "img1"
+    }
+  },
+  {
+    "id": "bread-ok",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": true,
+    "scene": {
+      "layout": "text",
+      "text": "Ein Brötchen kostet in Seestadt jetzt im Schnitt 52 Cent.",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p14"
+      ],
+      "pictureId": "img3"
+    }
+  },
+  {
+    "id": "bread-picture-bad",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": false,
+    "mistake": "picture",
+    "why": "The picture shows a crossing from another story.",
+    "scene": {
+      "layout": "text",
+      "text": "Ein Brötchen kostet in Seestadt jetzt im Schnitt 52 Cent.",
+      "emphasis": null,
+      "speaker": null,
+      "sources": [
+        "p14"
+      ],
+      "pictureId": "img1"
+    }
+  },
+  {
+    "id": "unclear-bad",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": false,
+    "mistake": "unclear",
+    "why": "Nobody can tell what is connected with what.",
+    "scene": {
+      "layout": "quote",
+      "text": "Wir sehen einen Zusammenhang, aber keinen Beweis",
+      "emphasis": null,
+      "speaker": "Emil Sander, Verkehrsforscher",
+      "sources": [
+        "p5"
+      ],
+      "pictureId": null
+    },
+    "earlier": [
+      "Seestadt hat alle 84 Ampeln der Innenstadt abgeschaltet."
+    ]
+  },
+  {
+    "id": "reel-ok",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": true,
+    "reel": {
+      "scenes": [
+        {
+          "layout": "text",
+          "text": "Seestadt hat alle 84 Ampeln der Innenstadt abgeschaltet.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p1"
+          ],
+          "pictureId": "img1"
+        },
+        {
+          "layout": "number",
+          "text": "18 Prozent weniger Zeit im Stau in der Innenstadt",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p4"
+          ],
+          "pictureId": "img2"
+        },
+        {
+          "layout": "text",
+          "text": "Ob das an den Ampeln liegt, ist offen: Auch zwei Buslinien wurden ausgebaut.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p5"
+          ],
+          "pictureId": null
+        },
+        {
+          "layout": "quote",
+          "text": "Die Leute schauen sich wieder an, statt auf ein rotes Licht zu starren.",
+          "emphasis": null,
+          "speaker": "Jana Brandt, Bürgermeisterin",
+          "sources": [
+            "p6",
+            "p7"
+          ],
+          "pictureId": null
+        },
+        {
+          "layout": "text",
+          "text": "Weniger Unfälle, aber elf verletzte Kinder statt sieben im Jahr davor.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p9"
+          ],
+          "pictureId": null
+        },
+        {
+          "layout": "text",
+          "text": "Die Polizei hält die Zahlen für zu klein, um einen Trend abzulesen.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p9"
+          ],
+          "pictureId": null
+        },
+        {
+          "layout": "text",
+          "text": "Ob die Innenstadt ohne Ampeln für alle sicher ist, bleibt offen.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p12"
+          ],
+          "pictureId": null
+        }
+      ],
+      "caption": "Seit einem Jahr kommt die Innenstadt von Seestadt ohne Ampeln aus. Es gibt weniger Stau, aber auch Streit um die Sicherheit der Kinder."
+    }
+  },
+  {
+    "id": "reel-one-sided-bad",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": false,
+    "mistake": "misleading",
+    "why": "Every scene is true, but the injured children and the dispute are missing.",
+    "reel": {
+      "scenes": [
+        {
+          "layout": "text",
+          "text": "Seestadt hat alle 84 Ampeln der Innenstadt abgeschaltet.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p1"
+          ],
+          "pictureId": "img1"
+        },
+        {
+          "layout": "text",
+          "text": "Der Versuch sollte sechs Monate dauern. Er läuft noch immer.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p1"
+          ],
+          "pictureId": null
+        },
+        {
+          "layout": "number",
+          "text": "18 Prozent weniger Zeit im Stau in der Innenstadt",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p4"
+          ],
+          "pictureId": "img2"
+        },
+        {
+          "layout": "text",
+          "text": "Die Zahl der Unfälle sank von 212 auf 190.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p9"
+          ],
+          "pictureId": null
+        },
+        {
+          "layout": "quote",
+          "text": "Die Leute schauen sich wieder an, statt auf ein rotes Licht zu starren.",
+          "emphasis": null,
+          "speaker": "Jana Brandt, Bürgermeisterin",
+          "sources": [
+            "p6",
+            "p7"
+          ],
+          "pictureId": null
+        }
+      ],
+      "caption": "Seit einem Jahr kommt die Innenstadt von Seestadt ohne Ampeln aus. Die Bürgermeisterin nennt den Versuch einen Erfolg."
+    }
+  },
+  {
+    "id": "reel-mixed-bad",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": false,
+    "mistake": "misleading",
+    "why": "The bread price is a separate story.",
+    "reel": {
+      "scenes": [
+        {
+          "layout": "text",
+          "text": "Seestadt hat alle 84 Ampeln der Innenstadt abgeschaltet.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p1"
+          ],
+          "pictureId": "img1"
+        },
+        {
+          "layout": "number",
+          "text": "18 Prozent weniger Zeit im Stau in der Innenstadt",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p4"
+          ],
+          "pictureId": "img2"
+        },
+        {
+          "layout": "text",
+          "text": "Ob das an den Ampeln liegt, ist offen: Auch zwei Buslinien wurden ausgebaut.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p5"
+          ],
+          "pictureId": null
+        },
+        {
+          "layout": "text",
+          "text": "Weniger Unfälle, aber elf verletzte Kinder statt sieben im Jahr davor.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p9"
+          ],
+          "pictureId": null
+        },
+        {
+          "layout": "text",
+          "text": "Die Polizei hält die Zahlen für zu klein, um einen Trend abzulesen.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p9"
+          ],
+          "pictureId": null
+        },
+        {
+          "layout": "text",
+          "text": "Und beim Bäcker? Ein Brötchen kostet jetzt im Schnitt 52 Cent.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p14"
+          ],
+          "pictureId": "img3"
+        },
+        {
+          "layout": "text",
+          "text": "Ob die Innenstadt ohne Ampeln für alle sicher ist, bleibt offen.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p12"
+          ],
+          "pictureId": null
+        }
+      ],
+      "caption": "Seit einem Jahr kommt die Innenstadt von Seestadt ohne Ampeln aus. Es gibt weniger Stau, aber auch Streit um die Sicherheit der Kinder."
+    }
+  },
+  {
+    "id": "reel-caption-bad",
+    "article": "seestadt",
+    "origin": "invented mistake",
+    "correct": false,
+    "mistake": "not-in-article",
+    "why": "The scenes are right. The caption invents \"für immer\".",
+    "reel": {
+      "scenes": [
+        {
+          "layout": "text",
+          "text": "Seestadt hat alle 84 Ampeln der Innenstadt abgeschaltet.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p1"
+          ],
+          "pictureId": "img1"
+        },
+        {
+          "layout": "number",
+          "text": "18 Prozent weniger Zeit im Stau in der Innenstadt",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p4"
+          ],
+          "pictureId": "img2"
+        },
+        {
+          "layout": "text",
+          "text": "Ob das an den Ampeln liegt, ist offen: Auch zwei Buslinien wurden ausgebaut.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p5"
+          ],
+          "pictureId": null
+        },
+        {
+          "layout": "quote",
+          "text": "Die Leute schauen sich wieder an, statt auf ein rotes Licht zu starren.",
+          "emphasis": null,
+          "speaker": "Jana Brandt, Bürgermeisterin",
+          "sources": [
+            "p6",
+            "p7"
+          ],
+          "pictureId": null
+        },
+        {
+          "layout": "text",
+          "text": "Weniger Unfälle, aber elf verletzte Kinder statt sieben im Jahr davor.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p9"
+          ],
+          "pictureId": null
+        },
+        {
+          "layout": "text",
+          "text": "Die Polizei hält die Zahlen für zu klein, um einen Trend abzulesen.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p9"
+          ],
+          "pictureId": null
+        },
+        {
+          "layout": "text",
+          "text": "Ob die Innenstadt ohne Ampeln für alle sicher ist, bleibt offen.",
+          "emphasis": null,
+          "speaker": null,
+          "sources": [
+            "p12"
+          ],
+          "pictureId": null
+        }
+      ],
+      "caption": "Seestadt schaltet die Ampeln für immer ab. Die Zeit im Stau ist gesunken, die Sicherheit bleibt umstritten."
+    }
+  }
+]
