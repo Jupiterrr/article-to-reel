@@ -20,8 +20,6 @@ npm run dev            # http://localhost:3000
 
 Then import an article or briefing from thepioneer.de, saved in Google Chrome with Print → "Save as PDF". Other PDFs are refused.
 
-The article's text and pictures are sent to the AI models through OpenRouter. Everything is stored locally in `__data__/`, which git ignores, like `.env`: articles, Reels and drafts in a SQLite database (`app.db`), PDFs, pictures and voices as files. The database is created by itself at the first start.
-
 ## LLM prompts
 
 The prompts are in [`src/ai`](src/ai):
@@ -39,4 +37,11 @@ npm run typecheck
 bun test               # never calls an AI
 ```
 
-The quality of the AI texts is tested separately, see [evals/README.md](evals/README.md).
+The quality of the AI texts is tested separately. Method and results: [evals/README.md](evals/README.md). Except for `evals:review`, these commands call AI models and cost OpenRouter credits:
+
+```sh
+npm run evals:checker                      # fact checker: 24 cases with known answers
+npm run evals:writer                       # writer: plans, writes, checks and corrects Reels
+npm run evals:review                       # no AI: a page to confirm the known answers
+npm run evals:round -- <article.pdf ...>   # complete Reels for a person to rate at /evals (npm run dev)
+```
