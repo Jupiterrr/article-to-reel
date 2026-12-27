@@ -5,19 +5,29 @@ import { checkScene } from './checkRules'
 import type { ReelDesign } from './designReel'
 import type { Outline, OutlineScene } from './outlineSchema'
 
-const MOST_WORDS = 9 // The prompt asks for 7
+export const MOST_WORDS = 9 // The prompt asks for 7
 
 /**
  * The cover is seen by more people than the Reel and stands alone, so its headline gets a fact check
- * of its own. Returns null if it fails. The app then uses the opening, which has been checked.
+ * of its own. If it fails, the question of the plan is tried. Returns null if that fails too.
  */
 export async function buildCover(
   { cover }: ReelDesign,
   outline: Outline,
   article: Article,
   model: string,
+  question = '',
 ): Promise<Cover | null> {
   const headline = cover.headline.trim()
+  const tryQuestion = () =>
+    question && question !== headline
+      ? buildCover(
+          { cover: { ...cover, headline: question } } as ReelDesign,
+          outline,
+          article,
+          model,
+        )
+      : null
   const photo = article.blocks.find(
     (block) => isPicture(block) && block.type !== 'chart' && block.id === cover.pictureId,
   )
@@ -29,10 +39,10 @@ export async function buildCover(
     sources: [...new Set(outline.scenes.flatMap(({ sources }) => sources))],
     pictureId: photo?.id ?? null,
   }
-  if (checkScene(asScene, article, MOST_WORDS).length) return null
+  if (checkScene(asScene, article, MOST_WORDS).length) return tryQuestion()
 
   const { mistake } = (await checkFacts({ scenes: [asScene] }, article, { model })).scenes[0]
-  if (mistake && mistake !== 'picture') return null
+  if (mistake && mistake !== 'picture') return tryQuestion()
   const keyword = cover.keyword.trim()
   return {
     headline,

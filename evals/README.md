@@ -101,11 +101,27 @@ The evals use the prompts and the player of the app, because that is what they t
 
 - With medium thinking, Gemini makes the fewest mistakes at first. After the corrections all three are about equally correct.
 - **Decision:** Gemini with medium thinking writes and corrects, because the better first versions are worth the higher price. Low thinking costs about 40 % less, but starts almost as badly as DeepSeek. The human eval has to confirm the choice.
-- DeepSeek still plans and answers in the chat.
 - One run with 12 Reels is a small sample.
+
+**Which planner?** All three planned Reels for the same 4 articles. Someone who has not read the articles, played by Claude Sonnet, gave the 40 ideas stars from 1 to 5, twice and without knowing the model
+
+| | DeepSeek V4.1 Flash | Claude Sonnet 5.6 | Gemini Helium |
+|---|---|---|---|
+| Average stars | 2.5 | 2.8 | 3.0 |
+| Words per cover question, limit 9 | 22 | 8 | 7 |
+
+- **Decision:** Gemini also plans, for about $0.05 per article. DeepSeek only answers in the chat.
+- Long questions could get at most 3 stars, which counts against DeepSeek.
+
+**Human eval, round 1.** One person, 6 Reels: 2.8 stars on average, 1 usable as it is, 1 after small changes, 4 not. The automatic check had found no problem in any of them. Correct is not the same as interesting.
+
+**Human eval, round 2.** The same person and the same 6 articles, after the changes below: 4.8 stars, 4 usable as they are, 1 after small changes, 1 not. The person knew what had changed, and new articles were not tested yet.
 
 ## What the evals changed
 
+- **Round 1 of the human eval: correct but boring.** Every Reel now has a plan with a question, a turn and an answer. The ideas are rated before anything is written, and boring ones are left out. A test viewer who sees only the Reel judges the story next to the fact check. A scene shows two figures at most. Photos stay above the speaker, so they do not cut off faces.
+- **The test viewer is strict and doubles the price.** In round 2 it was not satisfied with any final Reel, so all six went through all three checks, for about $0.36 per Reel instead of $0.17. But 4 of these 6 could be published as they are, so it was too strict. On the other 2, its criticism was partly the same as the person's. It now gives advice once, on the first version.
+- **Round 2: too much jargon, too few examples.** The writer explains technical terms, a claim about many cases needs an example from the article, and a large figure is no longer repeated in the sentence below it. These changes and the smaller role of the test viewer have not been through a round yet.
 - **The first trial rounds of the human eval found bugs before anyone had rated them.** Labels such as "default", 4 of 6 Reels without pictures, and notes of the model on the end card. The same model, DeepSeek, had written the texts and chosen the pictures. On the same six texts it got no label right, Claude Haiku got all six. So the design now has its own model, and code removes notes that are left. In a second trial with the same texts, 5 of 6 Reels have pictures. The sixth shows one large figure.
 - **Empty plans** are now asked for again, up to three times. In a test with three articles, that was needed twice.
 - **Reading came first.** The first outlines dropped "soll" and "laut", quoted "er" without a name, and used a photo that suggested the wrong person was involved. Each became a rule for the writer and a test case.

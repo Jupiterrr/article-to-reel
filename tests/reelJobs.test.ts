@@ -226,3 +226,13 @@ test('for a second correction, the writer also gets its earlier version', async 
   await new ReelJobs(library, steps).start(articleId)
   expect(seen).toEqual([[], ['Eins, falsch: Eins']])
 })
+
+test('the test viewer is only asked about the first version', async () => {
+  const seen: boolean[] = []
+  const steps = fakeSteps({
+    plan: async () => [angle('Eins')],
+    review: async (_, { isFirst }) => (seen.push(isFirst), [problem('falsch')]),
+  })
+  await new ReelJobs(library, steps).start(articleId)
+  expect(seen).toEqual([true, false, false])
+})

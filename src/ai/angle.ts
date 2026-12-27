@@ -31,6 +31,17 @@ export const storySchema = z.object({
   idea: z.string().describe('The key idea: the one point the Reel makes, in one German sentence'),
   story: z.string().describe('A title for the editor: what the Reel is about, in 2 to 5 German words, for example "Rentner ziehen nach Polen". Never the type of the story'),
   type: z.enum(namesOf(storyTypes)).describe('Why this story works'),
+  question: z
+    .string()
+    .describe(
+      'The one question that the cover asks and the Reel answers: a single short German sentence with at most 9 words that names who or what it is about. Background belongs into "turn"',
+    ),
+  turn: z
+    .string()
+    .describe(
+      'What surprises or collides: what a viewer expects and what is true instead, in one German sentence',
+    ),
+  answer: z.string().describe('The answer to the question, in one German sentence'),
   sources: z.array(z.string()).describe('IDs of the blocks the Reel needs'),
 })
 
@@ -50,10 +61,20 @@ export const versionSchema = z.object({
     ),
 })
 
-/** Older plans have no type, form and pitch. */
+/** Older plans do not have all of this. */
 export const angleSchema = storySchema
   .extend(versionSchema.shape)
-  .partial({ type: true, form: true, pitch: true })
+  /** How much someone who has not read the article wants to see it, 1 to 5. */
+  .extend({ stars: z.number() })
+  .partial({
+    stars: true,
+    type: true,
+    form: true,
+    pitch: true,
+    question: true,
+    turn: true,
+    answer: true,
+  })
 
 /** One story in one form: the plan for one Reel. */
 export type Angle = z.infer<typeof angleSchema>

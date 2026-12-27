@@ -1,7 +1,7 @@
-import type { Angle, ReelForm } from '../ai/angle'
+import type { Angle } from '../ai/angle'
 import { explainError } from '../ai/explainError'
 import { findAngles } from '../ai/findAngles'
-import { finishReel } from '../ai/finishReel'
+import { finishReel, type ReelTexts } from '../ai/finishReel'
 import { writerInstructions } from '../ai/formGuide'
 import { models } from '../ai/model'
 import type { Outline } from '../ai/outlineSchema'
@@ -17,7 +17,7 @@ import { StepFailed } from './work'
 /** The agents that turn an article into Reels. ReelJobs decides which step comes next. */
 export const steps = {
   /** The lead agent plans the Reels: which stories, and in which forms. */
-  plan: (article: Article) => run('Angles', ({ planner }) => findAngles(article, planner)),
+  plan: (article: Article) => run('Angles', (use) => findAngles(article, use)),
 
   /** A writer for each Reel. They work side by side and know nothing of each other. */
   write: (article: Article, angle: Angle) =>
@@ -27,7 +27,7 @@ export const steps = {
     }),
 
   /** The QA agent. An empty list means that nothing is wrong. */
-  review: (article: Article, work: { outline: Outline; angle: Angle }) =>
+  review: (article: Article, work: { outline: Outline; angle: Angle; isFirst: boolean }) =>
     run('QA', ({ checker }) => reviewOutline(work, article, checker)),
 
   /** The writer corrects what the QA agent found. */
@@ -35,12 +35,9 @@ export const steps = {
     run('Fix', ({ writer }) => fixOutline(work, article, writer)),
 
   /** Pictures and look for the finished texts. The AI sees the pictures. */
-  design: (
-    article: Article,
-    { outline, form, pictures }: { outline: Outline; form: ReelForm; pictures: Picture[] },
-  ) =>
+  design: (article: Article, { pictures, ...texts }: ReelTexts & { pictures: Picture[] }) =>
     run('Design', async (use) =>
-      finishReel({ outline, form }, article, await smallPictures(await filesOf(pictures)), use),
+      finishReel(texts, article, await smallPictures(await filesOf(pictures)), use),
     ),
 
   readAloud,

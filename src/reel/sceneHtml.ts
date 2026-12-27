@@ -508,10 +508,12 @@ const dimmedTypes: Scene['type'][] = [
 
 const hasPerson = ({ type, standIn }: Scene) => type === 'on-camera' || !!standIn
 
-/** A person in the corner needs a picture that fills the screen, and no picture means no corner. */
-function onFullPicture(scene: Scene, pictures: Picture[]): Scene {
+/** The person stands in front of a full picture or below a half one. No picture means a large person. */
+function withPersonPicture(scene: Scene, pictures: Picture[]): Scene {
   if (!hasPerson(scene) || !scene.picture) return scene
-  const picture = pictureOf(scene, pictures) ? { ...scene.picture, frame: 'full' as const } : null
+  const isHalf = scene.type === 'on-camera' && scene.picture.frame === 'half'
+  const frame = isHalf ? ('half' as const) : ('full' as const)
+  const picture = pictureOf(scene, pictures) ? { ...scene.picture, frame } : null
   return { ...scene, picture }
 }
 
@@ -527,7 +529,7 @@ export const overlapOf = ({ picture, transition }: Scene) =>
 
 export function sceneHtml(timed: TimedScene, index: number, tail: number, pictures: Picture[]) {
   const { start, seconds } = timed
-  const scene = onFullPicture(timed.scene, pictures)
+  const scene = withPersonPicture(timed.scene, pictures)
   const key = `scene-${index}`
   const picture = pictureOf(scene, pictures)
   // Labels are placed on their picture, so that scene draws it itself.

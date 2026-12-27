@@ -18,13 +18,24 @@ export async function makeReel(
   const instructions = writerInstructions(angle)
   let { output: outline } = await writeOutline(article, { model, instructions })
   while (true) {
-    const problems = await reviewOutline({ outline, angle }, article, checker)
-    versions.push({ outline, problems })
-    if (!problems.length || versions.length >= MOST_REVIEWS) return versions
-    outline = await fixOutline(
-      { outline, problems, earlier: versions.slice(0, -1), angle },
-      article,
-      model,
-    )
+    try {
+      const problems = await reviewOutline(
+        { outline, angle, isFirst: !versions.length },
+        article,
+        checker,
+      )
+      versions.push({ outline, problems })
+      if (!problems.length || versions.length >= MOST_REVIEWS) return versions
+      outline = await fixOutline(
+        { outline, problems, earlier: versions.slice(0, -1), angle },
+        article,
+        model,
+      )
+    } catch (error) {
+      // Texts that were checked are paid for. Starting again would throw them away.
+      if (!versions.length) throw error
+      console.log(`  Stopped after ${versions.length} checks: ${(error as Error).message}`)
+      return versions
+    }
   }
 }

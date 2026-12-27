@@ -24,7 +24,7 @@ const plans = await inParallel(articles, async ({ name, article }) => ({
   article,
   angles: earlier
     ? earlier.filter((reel) => reel.article === name).map(({ angle }) => angle)
-    : await findAngles(article, models().planner),
+    : await findAngles(article, models()),
 }))
 const jobs = plans.flatMap(({ angles, ...rest }) =>
   angles.slice(0, reels).map((angle) => ({ ...rest, angle })),

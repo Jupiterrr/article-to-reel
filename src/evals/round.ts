@@ -24,6 +24,8 @@ export type EvalReel = {
   caption: string
   /** The texts as the writer returned them, for a later round with the same texts. */
   outline: Outline
+  /** The question the Reel answers. The first rounds had none. */
+  question?: string
   /** Every text with the parts of the article it is based on. */
   texts: { text: string; sources: string[] }[]
   /** What the automatic check still found. */

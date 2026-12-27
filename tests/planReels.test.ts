@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
-import { angleInstructions, planReels } from '../src/ai/findAngles'
+import type { Angle } from '../src/ai/angle'
+import { angleInstructions, bestIdeas, planReels } from '../src/ai/findAngles'
 
 type Story = Parameters<typeof planReels>[0][number]
 
@@ -18,4 +19,11 @@ test('second versions make room for other stories', () => {
 test('a short story is planned and cut to two Reels', () => {
   expect(names([story('A', 'slides'), story('B', 'slides'), story('C', 'list')], 2)).toEqual(['A slides', 'B slides'])
   expect(angleInstructions(2)).toContain('Plan exactly 2 Reels')
+})
+
+test('the best ideas come first, and boring ones are left out', () => {
+  const idea = (question: string) => ({ question }) as Angle
+  const ideas = [idea('A?'), idea('B?'), idea('C?')]
+  expect(bestIdeas(ideas, [3, 1, 5]).map(({ question }) => question)).toEqual(['C?', 'A?'])
+  expect(bestIdeas(ideas, [1, 2, 1]).map(({ question }) => question)).toEqual(['B?'])
 })

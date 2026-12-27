@@ -1,4 +1,4 @@
-import { FileText } from 'lucide-react'
+import { ArrowLeft, ArrowRight, FileText } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { reelForms, type ReelForm } from '../ai/angle'
 import { ArticleView } from '../components/ArticleView'
@@ -122,6 +122,7 @@ function RoundView({ round, onScores }: { round: number; onScores: (scores: Scor
   const [shownId, setShownId] = useState('')
   const [failed, setFailed] = useState(false)
   const [saveState, setSaveState] = useState<SaveState>(null)
+  const top = useRef<HTMLElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   /** One after the other, so an older answer never replaces a newer one. */
   const lastSave = useRef<Promise<void>>(Promise.resolve())
@@ -160,12 +161,21 @@ function RoundView({ round, onScores }: { round: number; onScores: (scores: Scor
         This round could not be loaded.
       </p>
     )
-  const shown = reels?.find(({ id }) => id === shownId)
+  const position = reels?.findIndex(({ id }) => id === shownId) ?? -1
+  const shown = reels?.[position]
   if (!reels || !shown) return <p className="mt-8 text-sm text-muted-foreground">Loading…</p>
 
+  const goTo = (next: number) => {
+    setShownId(reels[next].id)
+    top.current?.scrollIntoView()
+  }
+
   return (
-    <section className="mt-8">
+    <section ref={top} className="mt-8 scroll-mt-6">
       <div className="flex flex-wrap items-center gap-4">
+        <h2 className="text-sm font-medium">
+          Reel {position + 1} of {reels.length}
+        </h2>
         <ToggleGroup
           aria-label="Reel"
           variant="outline"
@@ -199,6 +209,14 @@ function RoundView({ round, onScores }: { round: number; onScores: (scores: Scor
         rating={ratings[shown.id] ?? {}}
         onChange={(part) => change(shown.id, part)}
       />
+      <nav aria-label="Other Reels" className="mt-8 flex justify-between border-t pt-6">
+        <Button variant="outline" disabled={position === 0} onClick={() => goTo(position - 1)}>
+          <ArrowLeft size={16} /> Previous Reel
+        </Button>
+        <Button disabled={position === reels.length - 1} onClick={() => goTo(position + 1)}>
+          Next Reel <ArrowRight size={16} />
+        </Button>
+      </nav>
     </section>
   )
 }
@@ -245,7 +263,7 @@ function ReelView(props: {
       <div className="grid content-start gap-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold">{reel.title}</h2>
+            <h3 className="text-lg font-semibold">{reel.title}</h3>
             <p className="text-sm text-muted-foreground">Form: {reelForms[reel.form as ReelForm]}</p>
           </div>
           <ArticleDialog round={round} reelId={reel.id} onOpen={() => player.stop()} />

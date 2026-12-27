@@ -4,12 +4,13 @@ import type { z } from 'zod'
 
 /**
  * One model writes and another one checks, so mistakes are not judged by the model that made them.
- * Gemini writes and corrects, because its first versions had fewer mistakes than DeepSeek's.
- * A cheap model plans and answers in the chat. Another one looks at the pictures: DeepSeek mixed its
- * own notes into the labels and used few pictures.
+ * Gemini plans, writes and corrects: compared with DeepSeek, its ideas were more interesting and its
+ * first versions had fewer mistakes. A cheap model answers in the chat. Another one looks at the
+ * pictures: DeepSeek mixed its own notes into the labels and used few pictures.
  */
 export const models = () => ({
-  planner: process.env.AI_MODEL || 'deepseek/deepseek-v4.1-flash-1214',
+  planner: process.env.PLAN_MODEL || 'google/gemini-helium',
+  chat: process.env.AI_MODEL || 'deepseek/deepseek-v4.1-flash-1214',
   writer: process.env.WRITE_MODEL || 'google/gemini-helium',
   checker: process.env.CHECK_MODEL || 'anthropic/claude-sonnet-5.6',
   designer: process.env.DESIGN_MODEL || 'anthropic/claude-haiku-5.5',
@@ -31,6 +32,13 @@ type Request<T> = {
   prompt: string | ModelMessage[]
 }
 
+/**
+ * Thinking counts too: DeepSeek needs about 12,000 tokens to plan, and too few cut off the answer.
+ * OpenRouter reserves credit for all of them, so expensive models get less.
+ */
+const mostTokens = (model: string) =>
+  model.startsWith('anthropic/') ? 8000 : model.startsWith('google/') ? 20_000 : 32_000
+
 /** Asks a model on OpenRouter for an answer in a fixed format. Server only. */
 export async function askModel<T>({ model, schema, instructions, prompt }: Request<T>) {
   const openrouter = createOpenRouter({ apiKey: process.env.OPENROUTER_API_KEY })
@@ -44,8 +52,7 @@ export async function askModel<T>({ model, schema, instructions, prompt }: Reque
     output: Output.object({ schema }),
     instructions,
     prompt,
-    // Thinking counts too: DeepSeek needs about 12,000 tokens to plan. Too few cut off the answer.
-    maxOutputTokens: model.startsWith('anthropic/') ? 8000 : 32_000,
+    maxOutputTokens: mostTokens(model),
     maxRetries: 2,
     abortSignal: AbortSignal.timeout(120_000),
   })

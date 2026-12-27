@@ -14,3 +14,16 @@ test('a correction that makes a Reel worse is not used', () => {
   expect(best(1, 3)).toBe('version 1')
   expect(best(3, 1, 0)).toBe('version 3')
 })
+
+test('being correct counts more than a good story', () => {
+  const problem = (about: Problem['about']): Problem => ({
+    scene: null,
+    about,
+    text: '',
+  })
+  const boring = { name: 'boring', problems: [problem('story')] }
+  const wrong = { name: 'wrong', problems: [problem('reel')] }
+  const good = { name: 'good', problems: [] }
+  expect([boring, wrong].reduce(betterOf).name).toBe('boring')
+  expect([wrong, boring, good].reduce(betterOf).name).toBe('good')
+})

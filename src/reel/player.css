@@ -795,7 +795,7 @@ em.marker {
   overflow: visible;
   filter: drop-shadow(0 0 40px rgb(20 0 50 / 0.55));
 }
-.has-person.full .presenter {
+.has-person:is(.full, .half) .presenter {
   left: -30px;
   width: 590px;
   height: 747px;
@@ -805,7 +805,7 @@ em.marker {
   text-shadow: 0 0 16px rgb(20 0 50 / 0.9);
 }
 /* Below the face, above the subtitles. */
-.has-person:not(.full) .name-tag {
+.has-person:not(.full, .half) .name-tag {
   top: 1325px;
 }
 .script {
@@ -814,22 +814,27 @@ em.marker {
 .has-person.full .shade {
   background: linear-gradient(transparent 40%, rgb(20 0 50 / 0.75) 85%);
 }
-.has-person.full .subtitle {
+.has-person:is(.full, .half) .subtitle {
   top: 1010px;
   /* Readable on bright photos too. */
   text-shadow:
     0 0 12px rgb(20 0 50 / 0.9),
     0 0 40px rgb(20 0 50 / 0.8);
 }
-.has-person.full .name-tag {
+/* Not across a face in the photo. */
+.has-person.half .record {
+  top: 1180px;
+  left: 500px;
+}
+.has-person:is(.full, .half) .name-tag {
   left: 500px;
   top: 1290px;
 }
-.has-person.full .name-tag p:first-child {
+.has-person:is(.full, .half) .name-tag p:first-child {
   font-size: 44px;
   line-height: 70px;
 }
-.has-person.full .name-tag p {
+.has-person:is(.full, .half) .name-tag p {
   font-size: 36px;
   line-height: 52px;
 }

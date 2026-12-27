@@ -27,6 +27,7 @@ export function buildScenes(
   const usedPictures: (string | null)[] = [] // one entry per scene
   const highlights = highlightsOf(outline, design, form)
   const background = design.serious ? 'black' : 'gradient'
+  let hasFigure = false // A key fact shows one figure large
 
   const scenes = outline.scenes.map((scene, i): Scene => {
     const sceneDesign = design.scenes.find(({ number }) => number === i + 1)
@@ -36,11 +37,24 @@ export function buildScenes(
     const plain: Look = { sources, picture, background, textEffect: 'rise' }
 
     if (form === 'talking-head' && scene.layout === 'text') {
-      return createScene('on-camera', { sources, picture, background, script: scene.text })
+      // Photos are wide. Filling the tall screen would cut off faces.
+      const above = picture && { ...picture, frame: 'half' as const }
+      return createScene('on-camera', {
+        sources,
+        picture: above,
+        background,
+        script: scene.text,
+      })
     }
-    if (form === 'key-fact' && i === 0) {
+    if (form === 'key-fact' && !hasFigure) {
       const figure = figureOf(scene, sceneDesign)
-      if (figure) return createScene('number', { ...plain, ...figure, explanation: scene.text })
+      hasFigure = !!figure
+      if (figure)
+        return createScene('number', {
+          ...plain,
+          ...figure,
+          explanation: textBelow(figure, scene.text),
+        })
     }
     if (i === 0) {
       return createScene('opener', {
@@ -73,15 +87,21 @@ export function buildScenes(
     }
     if (highlight === 'figure') {
       const figure = figureOf(scene, sceneDesign)!
-      return createScene('number', { ...look, ...figure, explanation: scene.text })
+      return createScene('number', { ...look, ...figure, explanation: textBelow(figure, scene.text) })
     }
     return createScene('fact', { ...look, text: scene.text })
   })
 
   const question = questionOf(design)
-  if (question) scenes.push(createScene('end', { background, question, callToAction: CALL_TO_ACTION }))
-  // The speaker goes on while a figure is shown, and asks the question at the end.
-  // Quotes stay silent: they are someone else's words.
+  if (question)
+    scenes.push(
+      createScene('end', {
+        background,
+        question,
+        callToAction: CALL_TO_ACTION,
+      }),
+    )
+  // The speaker goes on while a figure or a quote is shown, and asks the question at the end.
   if (form !== 'talking-head') return scenes
   return scenes.map((scene) => (canReadAloud(scene) ? { ...scene, readAloud: true } : scene))
 }
@@ -101,7 +121,7 @@ function questionOf({ question }: ReelDesign) {
 /** The highlighted scenes and what stands out in them: one big figure at most, or a phrase. */
 function highlightsOf({ scenes }: Outline, design: ReelDesign, form: ReelForm) {
   const highlights = new Map<number, 'figure' | 'phrase'>()
-  // In a key fact the first scene is the highlight, and the points of a list weigh the same.
+  // A key fact has only its figure, and the points of a list weigh the same.
   if (form === 'key-fact' || form === 'list') return highlights
   scenes.forEach((scene, i) => {
     const sceneDesign = design.scenes.find(({ number }) => number === i + 1)
@@ -117,6 +137,17 @@ function highlightsOf({ scenes }: Outline, design: ReelDesign, form: ReelForm) {
 function figureOf({ layout, text }: OutlineScene, design: SceneDesign | undefined) {
   const figure = design?.figure
   return layout === 'number' && figure && containsFigure(text, figure.value) ? figure : null
+}
+
+/** The sentence goes on below the large figure, so the figure at its start is not shown twice. */
+export function textBelow({ value, unit }: { value: string; unit: string | null }, text: string) {
+  const names = unit === '%' ? ['%', 'Prozent'] : [unit ?? '']
+  for (const name of names) {
+    for (const start of [`${value} ${name}`.trim(), `${value}${name}`]) {
+      if (text.startsWith(`${start} `)) return text.slice(start.length).trim()
+    }
+  }
+  return text
 }
 
 function keywordOf({ emphasis, text }: OutlineScene, style: 'serif' | 'marker' | 'box') {

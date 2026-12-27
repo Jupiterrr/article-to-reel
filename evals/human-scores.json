@@ -1,0 +1,30 @@
+[
+  {
+    "round": 2,
+    "createdAt": "2026-12-27T21:03:19.414Z",
+    "promptVersion": "52ff50c",
+    "writer": "google/gemini-helium",
+    "checker": "anthropic/claude-sonnet-5.6",
+    "designer": "anthropic/claude-haiku-5.5",
+    "reels": 6,
+    "rated": 6,
+    "averageStars": 4.8,
+    "usable": 4,
+    "withSmallChanges": 1,
+    "notUsable": 1
+  },
+  {
+    "round": 1,
+    "createdAt": "2026-12-27T20:15:42.825Z",
+    "promptVersion": "56ce20b",
+    "writer": "google/gemini-helium",
+    "checker": "anthropic/claude-sonnet-5.6",
+    "designer": "anthropic/claude-haiku-5.5",
+    "reels": 6,
+    "rated": 6,
+    "averageStars": 2.8,
+    "usable": 1,
+    "withSmallChanges": 1,
+    "notUsable": 4
+  }
+]

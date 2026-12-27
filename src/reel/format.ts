@@ -391,7 +391,7 @@ export const LABEL_STEP = 1.2
 const speakingTime = (text: string) =>
   text.split(/\s+/).filter(Boolean).length / WORDS_SPOKEN_PER_SECOND
 
-const readAloudTypes: SceneType[] = ['opener', 'fact', 'two-pictures', 'number', 'end']
+const readAloudTypes: SceneType[] = ['opener', 'fact', 'two-pictures', 'number', 'quote', 'end']
 
 /** Scenes whose text on screen makes sense when it is read out. */
 export const canReadAloud = ({ type }: Scene) => readAloudTypes.includes(type)
@@ -399,9 +399,19 @@ export const canReadAloud = ({ type }: Scene) => readAloudTypes.includes(type)
 /** Scenes that read out what is on screen need no subtitles. */
 export const isReadAloud = (scene: Scene) => !!scene.readAloud && canReadAloud(scene)
 
-/** What a voice says in this scene. The exact words of real people never get an artificial voice. */
+/**
+ * What a voice says in this scene. A soundbite needs the real voice of the person. A quote may be read
+ * out, but then the voice first says whose words these are.
+ */
 export function spokenText(scene: Scene): string | null {
   if (scene.type === 'soundbite') return null
+  if (scene.type === 'quote' && isReadAloud(scene)) {
+    return scene.name && scene.quote ? `${scene.name} sagt: ${scene.quote}` : null
+  }
+  if (scene.type === 'number' && isReadAloud(scene) && !scene.explanation.includes(scene.value)) {
+    const unit = scene.unit === '%' ? 'Prozent' : scene.unit
+    return [scene.value, unit, scene.explanation].filter(Boolean).join(' ')
+  }
   const text =
     scene.type === 'on-camera' || isReadAloud(scene) ? mainText(scene) : (scene.spoken ?? '')
   return text.trim() || null

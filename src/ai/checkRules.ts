@@ -4,6 +4,9 @@ import type { Outline, OutlineScene } from './outlineSchema'
 /** For picture stories. The prompt asks for 15 words, but a little more is still readable. */
 const defaultLimits = { scenes: [5, 7], words: 18 }
 
+const MOST_FIGURES = 2 // per scene
+const MOST_WITH_FIGURES = 3 // scenes per Reel
+
 /** Everything that code can decide reliably. The AI check only looks at the meaning. */
 export function checkScene(
   scene: OutlineScene,
@@ -17,6 +20,9 @@ export function checkScene(
   if (!scene.text.trim()) problems.push('Scene has no text')
   if (scene.text.split(/\s+/).length > maxWords && scene.layout !== 'quote') {
     problems.push(`More than ${maxWords} words`)
+  }
+  if (scene.layout !== 'quote' && figuresIn(scene.text).length > MOST_FIGURES) {
+    problems.push(`More than ${MOST_FIGURES} figures in one scene`)
   }
   if (/#\w|\p{Extended_Pictographic}/u.test(scene.text)) problems.push('Emoji or hashtag')
   if (scene.emphasis && !scene.text.includes(scene.emphasis)) {
@@ -52,6 +58,9 @@ export function checkOutline(outline: Outline, article: Article, limits = defaul
     general.push(`${scenes.length} scenes, not ${least} to ${most}`)
   }
   if (!caption.trim()) general.push('No caption')
+  if (scenes.filter(({ text }) => figuresIn(text).length).length > MOST_WITH_FIGURES) {
+    general.push(`More than ${MOST_WITH_FIGURES} scenes with figures`)
+  }
   const pictures = scenes.flatMap(({ pictureId }) => pictureId ?? [])
   if (new Set(pictures).size < pictures.length) general.push('Same picture used twice')
   return { general, scenes: scenes.map((scene) => checkScene(scene, article, limits.words)) }
@@ -65,6 +74,13 @@ const plain = (text: string) =>
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/[.…]+$/, '')
+
+/** Figures a viewer has to take in. Years and dates are easy to read. */
+const figuresIn = (text: string) =>
+  text
+    .replace(/\b\d{1,2}\. ?(?=\p{Lu})/gu, '')
+    .replace(/\b(?:19|20)\d{2}\b(?![.,]\d)/g, '')
+    .match(/\d+(?:[.,]\d+)*/g) ?? []
 
 const numberWords = 'null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf'.split(' ')
 

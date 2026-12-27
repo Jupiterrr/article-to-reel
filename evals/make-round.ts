@@ -45,7 +45,11 @@ if (!files.length === !textsOf) {
 const { planner, writer, checker, designer } = models()
 
 type Item = Import & { id: string }
-type Written = Item & Pick<EvalReel, 'outline' | 'problems'> & { form: ReelForm }
+type Written = Item &
+  Pick<EvalReel, 'outline' | 'problems' | 'question'> & {
+    form: ReelForm
+    story?: string
+  }
 
 const byId = (a: { id: string }, b: { id: string }) => Number(a.id) - Number(b.id)
 
@@ -54,17 +58,18 @@ async function newTexts(items: Item[]): Promise<Written[]> {
   const planned = await inParallel(
     items,
     async (item) => {
-      const angles = await findAngles(item.article, planner)
+      const angles = await findAngles(item.article, { planner, checker })
       if (!angles.length) throw new Error(`No plan for ${item.article.title}`)
       return { ...item, angles }
     },
     AT_ONCE,
   )
-  // Forms that were not used yet come first, so all can be rated.
+  // The best idea of each article. Of equal ones, the form that was used least, so all can be rated.
   const uses: Record<string, number> = {}
   const jobs = planned.sort(byId).map(({ angles, ...item }) => {
     const usesOf = (angle: Angle) => uses[formOf(angle)] ?? 0
-    const angle = angles.toSorted((a, b) => usesOf(a) - usesOf(b))[0]
+    const best = angles.filter(({ stars }) => stars === angles[0].stars)
+    const angle = best.toSorted((a, b) => usesOf(a) - usesOf(b))[0]
     uses[formOf(angle)] = usesOf(angle) + 1
     return { item, angle }
   })
@@ -76,14 +81,22 @@ async function newTexts(items: Item[]): Promise<Written[]> {
       const found = versions.map(({ problems }) => problems.length).join(' → ')
       console.log(`  ${form.padEnd(12)} ${found.padEnd(10)} ${item.article.title}`)
       const { outline, problems } = finalVersion(versions)
-      return { ...item, form, outline, problems: problems.map(({ text }) => text) }
+      const { question, story } = angle
+      return {
+        ...item,
+        form,
+        question,
+        story,
+        outline,
+        problems: problems.map(({ text }) => text),
+      }
     },
     AT_ONCE,
   )
 }
 
 /** The texts of an earlier round, with the article and its pictures. */
-async function oldTexts({ id, form, outline, problems }: EvalReel): Promise<Written> {
+async function oldTexts({ id, form, outline, question, problems }: EvalReel): Promise<Written> {
   const folder = `${ROUNDS}/${textsOf}`
   const { article, pictures } = readJson<EvalArticle>(`${folder}/articles/${id}.json`)
   const files = new Map(pictures.map(({ id, url }) => [id, readFileSync(`${folder}/media/${url}`)]))
@@ -94,13 +107,17 @@ async function oldTexts({ id, form, outline, problems }: EvalReel): Promise<Writ
     small: await smallOnes(files),
     form: formSchema.parse(form),
     outline: tidyOutline(outline),
+    question,
     problems,
   }
 }
 
 async function finish(item: Written): Promise<EvalReel> {
-  const { id, article, files, small, form, outline, problems } = item
-  const { scenes, cover } = await finishReel(item, article, small, { designer, checker })
+  const { id, article, files, small, form, outline, question, problems } = item
+  const { scenes, cover } = await finishReel(item, article, small, {
+    designer,
+    checker,
+  })
 
   const pictures = article.blocks.filter(isPicture).flatMap(({ id: blockId, caption, credit }) => {
     const file = files.get(blockId)
@@ -125,6 +142,7 @@ async function finish(item: Written): Promise<EvalReel> {
     cover,
     caption: outline.caption,
     outline,
+    question,
     texts: outline.scenes.map(({ text, speaker, sources }) => ({
       text: speaker ? `„${text}“ (${speaker})` : text,
       sources: sources.flatMap(textOf),

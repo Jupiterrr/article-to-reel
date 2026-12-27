@@ -44,6 +44,30 @@ Check before you answer
 - Count the highlights: one, or two with a reason.
 `.trim()
 
+/** Part of the writer's instructions, for every form. */
+export const storyGuide = `
+Telling the story
+- The Reel has one question. The opening raises it, every scene brings the viewer closer to the answer, and the answer comes after the middle.
+- Every scene has a job: it shows what one would expect, why it matters, what is different, or what follows. If two scenes could change places, you have a list of facts. Then write it anew.
+- Lead from one scene to the next: "doch", "deshalb", "trotzdem", "aber warum?".
+- First say what it is about, then give the figure. The viewer knows neither the article nor the people. Say in a few words who someone is or what a name stands for.
+- A claim about many cases, such as "7 of 12 bridges are closed", needs one or two concrete examples from the article. Never say that an example is one of the counted cases if the article does not say so.
+- One figure per scene. Two only if they are compared with each other. At most three scenes of the whole Reel have figures. Further figures go into the caption.
+- Prefer people, actions and consequences to abstract nouns.
+- The last scene is the strongest: the answer, or a sentence that people will argue about. It is not a summary.
+- The tension comes from the facts. Never exaggerate, never invent a conflict, and never drop how sure something is.
+
+Scenes with the layout "number"
+- The sentence begins with its figure, for example "300 Kilometer fährt sie jede Woche zur Arbeit." The app shows the figure large and the rest of the sentence below it.
+- It has no other figure. What the figure is compared with belongs in the scene before.
+
+Plain language
+- Write for people who follow neither business nor politics. They hear or read every sentence only once.
+- Say what a technical term means instead of using it: not "Unicorn", but "eine Firma, die über eine Milliarde Dollar wert ist". The same goes for names of programmes, offices and laws.
+- Write complete sentences, not notes: never "Doch: kein Geld, trotzdem Baustart."
+- Never shorten a sentence until only insiders understand it: not "Er investierte privat", but "Er steckte sein eigenes Geld in die Firma".
+`.trim()
+
 /** Part of the writer's instructions, because only the writer decides how much there is to read. */
 export const lengthGuide = `
 Length

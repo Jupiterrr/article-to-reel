@@ -21,8 +21,8 @@ export const askChat = createServerFn({ method: 'POST' })
     }
 
     const openrouter = createOpenRouter({ apiKey })
-    const { planner } = models()
-    const model = openrouter(planner, { provider: providerRules(planner) })
+    const { chat } = models()
+    const model = openrouter(chat, { provider: providerRules(chat) })
 
     try {
       const { output, usage } = await generateText({

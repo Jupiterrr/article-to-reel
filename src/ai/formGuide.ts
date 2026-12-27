@@ -1,5 +1,5 @@
 import type { Angle, ReelForm } from './angle'
-import { lengthGuide } from './styleGuide'
+import { lengthGuide, storyGuide } from './styleGuide'
 import { outlineInstructions } from './writeOutline'
 
 type FormGuide = {
@@ -25,16 +25,16 @@ export const formGuides: Record<ReelForm, FormGuide> = {
     fits: 'one figure or one fact fills the screen, 10 to 20 seconds. Only if that single fact makes people stop and is understood at once. Not if it is misleading without a longer explanation',
     write: `
 This Reel has the form "key fact". This replaces the rules for the number and the length of scenes:
-- Write 2 scenes, or 3 if a limit, a doubt or the other side has to be shown.
-- Scene 1 is the fact itself, at most 12 words. It is not a question and not a teaser. If a figure is the fact, use the layout "number".
-- Scene 2 says what it means or why it is so, at most 14 words.
+- Write 3 scenes, or 4 if a limit, a doubt or the other side has to be shown.
+- Scene 1 says what it is about and what one would expect, at most 12 words, without the fact. It has the layout "text".
+- Scene 2 is the fact itself, at most 12 words. If a figure is the fact, use the layout "number". It is the only figure of the Reel, apart from one it is compared with in scene 1.
+- Scene 3 makes the fact concrete: an example, the reason or what follows from it, at most 14 words.
 - Everything else goes into the caption.`,
     design: `
-This Reel has the form "key fact": scene 1 is the fact, large, and it is the only highlight.
-- If scene 1 has the layout "number", give its figure, also though it is the first scene. Otherwise it is null.
-- Set "highlight" to false for all scenes. The app highlights scene 1.
-- Scene 1 needs no picture if a figure fills the screen.`,
-    limits: { scenes: [2, 3], words: 16 },
+This Reel has the form "key fact": scene 2 is the fact, large, and it is the only highlight.
+- If scene 2 has the layout "number", give its figure and set "highlight" to true. It needs no picture then.
+- All other scenes are plain.`,
+    limits: { scenes: [3, 4], words: 16 },
   },
   'talking-head': {
     fits: 'someone from the newsroom speaks to the camera, 30 to 45 seconds. For opinions, contradictions, background and everything that needs a voice, and for articles with few good pictures',
@@ -45,9 +45,10 @@ This Reel has the form "talking head": someone from the newsroom tells the story
 - Write for the ear: short sentences, as you would explain it to a friend. The whole script is one train of thought, and the person speaks to "ihr" or "euch".
 - The person speaks for the newsroom. Never use "ich", and never invent an opinion or an experience for them.
 - Someone else's exact words are only in a "quote" scene. In speech, say in your own words who said what.
+- The person also reads out the quote, and the app puts "Name sagt:" before it. So the scene before does not announce it.
 - "emphasis" is null while the person speaks.`,
     design: `
-This Reel has the form "talking head": in scenes with the layout "text", someone speaks to the camera. A picture in such a scene fills the screen behind the person, who then stands in the lower left corner.
+This Reel has the form "talking head": in scenes with the layout "text", someone speaks to the camera. A picture in such a scene fills the upper half, and the person stands below it. Its frame is always "half".
 - Give a picture to about every second of these scenes, where it shows what is being said. In the others the person is alone. The first scene may be without a picture.
 - A highlight is only possible in a scene with the layout "number".
 - The same person asks the question at the end. Use "ihr" and "euch" in it, not "Sie".`,
@@ -72,16 +73,22 @@ This Reel has the form "list": after the opener, each scene is one numbered poin
 
 /** Everything the writer of one Reel gets, for the first version and for corrections. */
 export const writerInstructions = (angle: Angle) =>
-  [outlineInstructions, formGuides[formOf(angle)].write.trim(), describeAngle(angle)].join('\n\n')
+  [
+    outlineInstructions,
+    storyGuide,
+    formGuides[formOf(angle)].write.trim(),
+    describeAngle(angle),
+  ].join('\n\n')
 
 /** Reels planned before there were forms are picture stories. */
 export const formOf = ({ form }: Angle): ReelForm => form ?? 'slides'
 
-const describeAngle = ({ story, hook, idea, brief, sources }: Angle) =>
+const describeAngle = ({ story, question, turn, answer, hook, idea, brief, sources }: Angle) =>
   `
 The lead editor has already chosen the story. This replaces the rule to take the main story:
-${JSON.stringify({ story, idea, brief, possibleHook: hook, blocks: sources })}
+${JSON.stringify({ story, question, turn, answer, idea, brief, possibleHook: hook, blocks: sources })}
 - Tell this story and leave the others out. Use further blocks of the article where the story needs them.
+- The cover asks the question, so the Reel must answer it.
 - The hook is a suggestion. Keep it, or write a better one.
 - The article decides what is true, also if the brief says something else.
 `.trim()

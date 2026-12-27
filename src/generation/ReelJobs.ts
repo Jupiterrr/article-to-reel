@@ -199,7 +199,11 @@ export class ReelJobs {
       const { outline } = done
       if (!done.problems) {
         await show('review')
-        done.problems = await this.steps.review(article, { outline, angle })
+        done.problems = await this.steps.review(article, {
+          outline,
+          angle,
+          isFirst: done.reviews === 0,
+        })
       }
       const { problems } = done
       done.best = betterOf(done.best, { outline, problems })
@@ -220,7 +224,13 @@ export class ReelJobs {
       await show('design')
       // Plans made before there were forms have none.
       const form = angle.form ?? 'slides'
-      done.design = await this.steps.design(article, { outline, form, pictures })
+      done.design = await this.steps.design(article, {
+        outline,
+        form,
+        question: angle.question,
+        story: angle.story,
+        pictures,
+      })
     }
     const { scenes, cover } = done.design
     if (scenes.some(needsSpeech)) await show('speak')
