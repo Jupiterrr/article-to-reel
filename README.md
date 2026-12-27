@@ -24,9 +24,10 @@ Then import an article or briefing from thepioneer.de, saved in Google Chrome wi
 
 The prompts are in [`src/ai`](src/ai):
 
-- Plan the Reels: `findAngles.ts`, `formGuide.ts`
+- Plan the Reels: `findAngles.ts`, `formGuide.ts`, `rateIdeas.ts`
 - Write: `writeOutline.ts`
 - Check against the article: `checkFacts.ts`, `reviewOutline.ts`
+- Judge the story like a viewer: `testViewer.ts`
 - Choose pictures, design and cover: `designReel.ts`, `styleGuide.ts`
 - Chat: `chatPrompt.ts`
 
@@ -37,7 +38,7 @@ npm run typecheck
 bun test               # never calls an AI
 ```
 
-The quality of the AI texts is tested separately. Method and results: [evals/README.md](evals/README.md). Except for `evals:review`, these commands call AI models and cost OpenRouter credits:
+The quality of the AI texts is tested separately, in [`evals`](evals). Except for `evals:review`, these commands call AI models and cost OpenRouter credits:
 
 ```sh
 npm run evals:checker                      # fact checker: 24 cases with known answers
