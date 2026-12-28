@@ -1,8 +1,8 @@
 // Builds one HTML page on which a person confirms the expected answers of the checker test.
 // Open the file in a browser.
 import { parseArgs } from 'node:util'
-import type { OutlineScene } from '../src/ai/outlineSchema'
-import { isPicture } from '../src/article/article'
+import type { OutlineScene } from '../src/server/reels/outlineSchema'
+import { isPicture } from '../src/shared/article'
 import { loadArticles, readJson, save } from './shared'
 
 type Case = {

@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
-import { describeArticle } from '../src/ai/describeArticle'
-import { articleSchema } from '../src/ai/articleSchema'
-import type { Article, Block } from '../src/article/article'
-import { mostReels, splitStories, storyChoices } from '../src/article/stories'
+import { describeArticle } from '../src/server/reels/describeArticle'
+import { articleSchema } from '../src/server/articles/articleSchema'
+import type { Article, Block } from '../src/shared/article'
+import { mostReels, splitStories, storyChoices } from '../src/shared/stories'
 import { fixture, readPdf } from './readPdf'
 
 const heading = (id: string, text: string, level?: number): Block => ({ id, type: 'heading', text, level })

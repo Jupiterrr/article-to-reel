@@ -1,7 +1,7 @@
 import { makeAutoObservable, runInAction, toJS } from 'mobx'
-import { applyChanges } from '../ai/applyChanges'
-import { askChat } from '../ai/askChat'
-import type { ChatAnswer } from '../ai/schema'
+import { applyChanges } from './applyChanges'
+import { askChat } from '../server/chat/api'
+import type { ChatAnswer } from '../shared/chatSchema'
 import type { RootStore } from './RootStore'
 
 export type ChatMessage = {

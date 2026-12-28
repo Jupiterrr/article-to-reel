@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { jobs } from '../generation/jobs'
-import { progressStream } from '../generation/progressStream'
+import { jobs } from '../server/reels/jobs.server'
+import { progressStream } from '../server/reels/progressStream'
 
 /** How far the Reels of an article are. GenerationStore listens to it. */
 export const Route = createFileRoute('/progress/$articleId')({

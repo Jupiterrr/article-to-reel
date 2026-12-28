@@ -1,8 +1,8 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { models } from '../src/ai/model'
-import type { Article } from '../src/article/article'
+import { models } from '../src/server/platform/model.server'
+import type { Article } from '../src/shared/article'
 
 process.loadEnvFile('.env')
 

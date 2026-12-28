@@ -1,11 +1,11 @@
 import { expect, test } from 'bun:test'
-import { buildScenes, textBelow } from '../src/ai/buildScenes'
-import type { ReelDesign } from '../src/ai/designReel'
-import { checkScene } from '../src/ai/checkRules'
-import { titleOf } from '../src/ai/findAngles'
-import type { Outline, OutlineScene } from '../src/ai/outlineSchema'
-import { tidyOutline } from '../src/ai/tidyOutline'
-import type { Article } from '../src/article/article'
+import { buildScenes, textBelow } from '../src/server/reels/design/buildScenes'
+import type { ReelDesign } from '../src/server/reels/design/designReel'
+import { checkScene } from '../src/server/reels/review/checkRules'
+import { titleOf } from '../src/server/reels/plan/findAngles'
+import type { Outline, OutlineScene } from '../src/server/reels/outlineSchema'
+import { tidyOutline } from '../src/server/reels/write/tidyOutline'
+import type { Article } from '../src/shared/article'
 import { createScene, spokenText } from '../src/reel/format'
 
 // Slips of the models that the code repairs, because they would be seen in the Reel.

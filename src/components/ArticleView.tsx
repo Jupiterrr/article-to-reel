@@ -1,4 +1,4 @@
-import { isPicture, type Article, type PictureBlock, type TextBlock } from '../article/article'
+import { isPicture, type Article, type PictureBlock, type TextBlock } from '../shared/article'
 import type { Picture } from '../reel/format'
 
 /** The imported article with the IDs that scenes refer to. */

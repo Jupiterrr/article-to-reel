@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Newspaper } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { isMainStory, type StoryChoice } from '../article/stories'
+import { isMainStory, type StoryChoice } from '../shared/stories'
 
 export type ListedStory = StoryChoice & {
   pictureUrl: string | null

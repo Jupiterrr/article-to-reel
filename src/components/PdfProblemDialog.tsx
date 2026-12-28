@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { pdfProblems } from '../article/pdfProblems'
+import { pdfProblems } from '../pdf-import/pdfProblems'
 import { useRootStore } from '../stores/RootStoreProvider'
 
 /** Says that a PDF could not be imported and what to do now. */

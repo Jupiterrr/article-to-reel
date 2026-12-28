@@ -1,6 +1,6 @@
 import { makeAutoObservable, observableRef, reaction, runInAction } from 'mobx'
-import { startReels } from '../generation/api'
-import type { Status, Work } from '../generation/work'
+import { startReels } from '../server/reels/api'
+import type { Status, Work } from '../shared/work'
 import type { RootStore } from './RootStore'
 
 const SHOW_LAST = 1500

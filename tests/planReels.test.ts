@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
-import type { Angle } from '../src/ai/angle'
-import { angleInstructions, bestIdeas, planReels } from '../src/ai/findAngles'
+import type { Angle } from '../src/shared/angle'
+import { angleInstructions, bestIdeas, planReels } from '../src/server/reels/plan/findAngles'
 
 type Story = Parameters<typeof planReels>[0][number]
 

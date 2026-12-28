@@ -10,7 +10,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
-import type { BriefingRef, BriefingStories } from '../storage/types'
+import type { BriefingRef, BriefingStories } from '../shared/types'
 import { useRootStore } from '../stores/RootStoreProvider'
 import { StoryList } from './StoryList'
 

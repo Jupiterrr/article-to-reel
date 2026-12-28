@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs'
-import { openArticle } from '../src/article/openArticle'
-import { ImportError, type PdfProblem } from '../src/article/pdfProblems'
+import { openArticle } from '../src/pdf-import/openArticle'
+import { ImportError, type PdfProblem } from '../src/pdf-import/pdfProblems'
 import { fixture, readPdf } from './readPdf'
 
 const problemOf = (reading: Promise<unknown>) =>

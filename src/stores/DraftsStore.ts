@@ -1,10 +1,10 @@
 import { makeAutoObservable, observableRef, reaction, runInAction, toJS } from 'mobx'
-import { upgradeScene } from '../drafts/upgradeScene'
-import type { Article } from '../article/article'
+import { upgradeScene } from './upgradeScene'
+import type { Article } from '../shared/article'
 import type { Picture } from '../reel/format'
-import { addPicture, readDraft, saveDraft } from '../storage/api'
-import { shortId } from '../storage/names'
-import type { Draft, SaveAnswer } from '../storage/types'
+import { addPicture, readDraft, saveDraft } from '../server/drafts/api'
+import { shortId } from '../shared/names'
+import type { Draft, SaveAnswer } from '../shared/types'
 import type { RootStore } from './RootStore'
 
 const SAVE_DELAY = 500

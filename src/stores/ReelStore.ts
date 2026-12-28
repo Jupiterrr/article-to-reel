@@ -1,8 +1,8 @@
 import { makeAutoObservable, runInAction, toJS } from 'mobx'
 import { exampleReels } from '../reel/exampleReels'
 import { coverFrom, type Cover } from '../reel/cover'
-import { addSpeech } from '../speech/addSpeech'
-import { askForSpeech } from '../speech/createSpeech'
+import { addSpeech } from '../shared/addSpeech'
+import { askForSpeech } from '../server/speech/api'
 import { createScene, needsSpeech, timeScenes, type Picture, type Scene } from '../reel/format'
 import type { RootStore } from './RootStore'
 

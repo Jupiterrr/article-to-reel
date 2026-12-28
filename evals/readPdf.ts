@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { createCanvas, type Canvas } from '@napi-rs/canvas'
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs'
-import type { SmallPicture } from '../src/ai/designReel'
-import type { Article } from '../src/article/article'
-import { openArticle } from '../src/article/openArticle'
-import { smallPictures } from '../src/article/smallPictures'
-import { splitStories } from '../src/article/stories'
+import type { SmallPicture } from '../src/server/reels/design/designReel'
+import type { Article } from '../src/shared/article'
+import { openArticle } from '../src/pdf-import/openArticle'
+import { shrinkPicturesForAi } from '../src/server/reels/design/shrinkPicturesForAi.server'
+import { splitStories } from '../src/shared/stories'
 
 export type Import = { article: Article; files: Map<string, Buffer>; small: SmallPicture[] }
 
@@ -34,7 +34,7 @@ export async function readPdf(path: string): Promise<Import> {
 
 /** What the design agent sees. */
 export const smallOnes = (files: Map<string, Buffer>): Promise<SmallPicture[]> =>
-  smallPictures([...files].map(([id, file]) => ({ id, file })))
+  shrinkPicturesForAi([...files].map(([id, file]) => ({ id, file })))
 
 type PdfImage = { width: number; height: number; data?: Uint8Array } | null
 

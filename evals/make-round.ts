@@ -10,22 +10,39 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { parseArgs } from 'node:util'
-import { formSchema, type Angle, type ReelForm } from '../src/ai/angle'
-import { findAngles } from '../src/ai/findAngles'
-import { finishReel } from '../src/ai/finishReel'
-import { formOf } from '../src/ai/formGuide'
-import { models } from '../src/ai/model'
-import { tidyOutline } from '../src/ai/tidyOutline'
-import { isPicture } from '../src/article/article'
-import type { EvalArticle, EvalReel, Round } from '../src/evals/round'
+import { formSchema, type Angle, type ReelForm } from '../src/shared/angle'
+import { findAngles } from '../src/server/reels/plan/findAngles'
+import { finishReel } from '../src/server/reels/design/finishReel'
+import { formOf } from '../src/server/reels/formGuide'
+import { models } from '../src/server/platform/model.server'
+import { tidyOutline } from '../src/server/reels/write/tidyOutline'
+import { isPicture } from '../src/shared/article'
+import type { EvalArticle, EvalReel, Round } from '../src/shared/evalRound'
 import { needsSpeech, spokenText, type Scene } from '../src/reel/format'
-import { chosenVoice, speak } from '../src/speech/speak'
+import { chosenVoice, speak } from '../src/server/speech/speak.server'
 import { finalVersion, makeReel } from './makeReel'
 import { readPdf, smallOnes, type Import } from './readPdf'
 import { inParallel, readJson, save } from './shared'
 
 const ROUNDS = 'evals/rounds'
-const PROMPTS = 'src/ai'
+/** Everything that decides what the AI is asked and what becomes of its answers. */
+const PROMPTS = [
+  'src/server/reels/plan',
+  'src/server/reels/write',
+  'src/server/reels/review',
+  'src/server/reels/design',
+  'src/server/reels/describeArticle.ts',
+  'src/server/reels/formGuide.ts',
+  'src/server/reels/outlineSchema.ts',
+  'src/server/reels/styleGuide.ts',
+  'src/server/chat',
+  'src/server/articles/articleSchema.ts',
+  'src/server/platform/explainError.ts',
+  'src/server/platform/model.server.ts',
+  'src/shared/angle.ts',
+  'src/shared/chatSchema.ts',
+  'src/stores/applyChanges.ts',
+]
 const AT_ONCE = 6
 
 const { values: flags, positionals: files } = parseArgs({
@@ -187,10 +204,12 @@ while (existsSync(`${ROUNDS}/${round}`)) round++
 const folder = `${ROUNDS}/${round}`
 mkdirSync(`${folder}/media`, { recursive: true })
 
-const prompts = readdirSync(PROMPTS).sort()
-const contents = prompts.map((name) => readFileSync(`${PROMPTS}/${name}`, 'utf8'))
+const prompts = PROMPTS.flatMap((path) =>
+  path.endsWith('.ts') ? [path] : readdirSync(path).map((name) => `${path}/${name}`),
+).sort()
+const contents = prompts.map((path) => readFileSync(path, 'utf8'))
 // As text, so that old code is not checked together with the new one.
-prompts.forEach((name, i) => save(`${folder}/prompts/${name}.txt`, contents[i]))
+prompts.forEach((path, i) => save(`${folder}/prompts/${path}.txt`, contents[i]))
 
 const texts = old
   ? await Promise.all(oldReels.map(oldTexts))

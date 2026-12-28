@@ -1,5 +1,5 @@
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs'
-import { openArticle } from '../src/article/openArticle'
+import { openArticle } from '../src/pdf-import/openArticle'
 
 /** Reads a PDF like the app does in the browser. */
 export async function readPdf(path: string) {

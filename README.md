@@ -24,16 +24,32 @@ npm run dev            # http://localhost:3000
 
 Then import an article or briefing from thepioneer.de, saved in Google Chrome with Print → "Save as PDF". Other PDFs are refused.
 
+## Where is what
+
+The backend is in [`src/server`](src/server), with one folder per feature. Everything the browser can call is in the `api.ts` of each folder:
+
+| Folder | What it does |
+| --- | --- |
+| [`articles`](src/server/articles) | Import a PDF, choose a story, read and delete articles |
+| [`reels`](src/server/reels) | Make the Reels in the background: `plan`, `write`, `review`, `design` |
+| [`drafts`](src/server/drafts) | Start a draft from a Reel, save and delete it, add pictures |
+| [`chat`](src/server/chat) | Change a draft by chat |
+| [`speech`](src/server/speech) | Read scripts aloud |
+| [`evals`](src/server/evals) | Ratings for the page `/evals`, only in development |
+| [`platform`](src/server/platform) | Database, file storage and access to the AI models, used by all of them |
+
+Two addresses are not in an `api.ts`, because they are routes: `/files` (pictures and voices) and `/progress` (how far the Reels are), both in [`src/routes`](src/routes).
+
+Files named `*.server.ts` can never be loaded in the browser: the build stops if browser code imports them. [`src/shared`](src/shared) is used by both sides.
+
 ## LLM prompts
 
-The prompts are in [`src/ai`](src/ai):
-
-- Plan the Reels: `findAngles.ts`, `formGuide.ts`, `rateIdeas.ts`
-- Write: `writeOutline.ts`
-- Check against the article: `checkFacts.ts`, `reviewOutline.ts`
-- Judge the story like a viewer: `testViewer.ts`
-- Choose pictures, design and cover: `designReel.ts`, `styleGuide.ts`
-- Chat: `chatPrompt.ts`
+- Plan the Reels: [`reels/plan`](src/server/reels/plan)
+- Write: [`reels/write`](src/server/reels/write)
+- Check against the article, and judge the story like a viewer (`testViewer.ts`): [`reels/review`](src/server/reels/review)
+- Choose pictures, design and cover: [`reels/design`](src/server/reels/design)
+- Guides that several steps use: [`formGuide.ts`](src/server/reels/formGuide.ts), [`styleGuide.ts`](src/server/reels/styleGuide.ts)
+- Chat: [`chatPrompt.ts`](src/server/chat/chatPrompt.ts)
 
 ## Checks
 

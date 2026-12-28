@@ -6,6 +6,6 @@ export const Route = createFileRoute('/evals')({
     if (!import.meta.env.DEV) throw notFound()
   },
   component: import.meta.env.DEV
-    ? lazyRouteComponent(() => import('../evals/EvalsPage'), 'EvalsPage')
+    ? lazyRouteComponent(() => import('../components/EvalsPage'), 'EvalsPage')
     : undefined,
 })

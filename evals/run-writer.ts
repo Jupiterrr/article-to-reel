@@ -1,11 +1,11 @@
 // Makes Reels the way the app does: plan, write, check, correct. Only pictures and voices are left
 // out. Every version is saved with the problems found in it, for counting and for reading.
-import { models } from '../src/ai/model'
-import { reelForms, type Angle, type ReelForm } from '../src/ai/angle'
-import { findAngles } from '../src/ai/findAngles'
-import { formOf } from '../src/ai/formGuide'
-import type { Problem, Version } from '../src/ai/reviewOutline'
-import { splitStories } from '../src/article/stories'
+import { models } from '../src/server/platform/model.server'
+import { reelForms, type Angle, type ReelForm } from '../src/shared/angle'
+import { findAngles } from '../src/server/reels/plan/findAngles'
+import { formOf } from '../src/server/reels/formGuide'
+import type { Problem, Version } from '../src/server/reels/review/reviewOutline'
+import { splitStories } from '../src/shared/stories'
 import { finalVersion, makeReel } from './makeReel'
 import { inParallel, loadArticles, options, readJson, save, share } from './shared'
 

@@ -1,8 +1,8 @@
 import { makeAutoObservable, observableRef, runInAction } from 'mobx'
-import type { Article } from '../article/article'
-import { importPdf, type ImportedPicture } from '../article/importPdf'
-import { ImportError, type PdfProblem } from '../article/pdfProblems'
-import { storyChoices, type StoryChoice } from '../article/stories'
+import type { Article } from '../shared/article'
+import { importPdf, type ImportedPicture } from '../pdf-import/importPdf'
+import { ImportError, type PdfProblem } from '../pdf-import/pdfProblems'
+import { storyChoices, type StoryChoice } from '../shared/stories'
 import type { RootStore } from './RootStore'
 
 /** A briefing that was read, but is not stored until the editor has chosen a story. */

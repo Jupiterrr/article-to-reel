@@ -3,7 +3,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs'
-import { readArticle } from '../src/article/readArticle'
+import { readArticle } from '../src/pdf-import/readArticle'
 
 const [target, ...files] = process.argv.slice(2)
 if (!target || !files.length) {

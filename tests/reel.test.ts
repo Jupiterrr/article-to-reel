@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { APICallError, RetryError } from 'ai'
-import { explainError } from '../src/ai/explainError'
+import { explainError } from '../src/server/platform/explainError'
 import { coverFrom } from '../src/reel/cover'
 import { changeType, createScene, timeScenes, type Scene } from '../src/reel/format'
 import { sceneHtml } from '../src/reel/sceneHtml'

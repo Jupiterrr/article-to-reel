@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { library } from '../storage/library'
+import { library } from '../server/platform/library.server'
 
 /** The pictures and the speech in the storage. */
 export const Route = createFileRoute('/files/$')({

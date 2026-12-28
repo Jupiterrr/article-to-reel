@@ -1,17 +1,16 @@
 import { makeAutoObservable, observableRef, runInAction } from 'mobx'
-import type { ImportedPicture } from '../article/importPdf'
-import type { Article } from '../article/article'
+import type { ImportedPicture } from '../pdf-import/importPdf'
+import type { Article } from '../shared/article'
 import {
   chooseStory,
   deleteArticle,
-  deleteDraft,
   importArticle,
   readArticle,
   readBriefing,
   readOverview,
-  selectReel,
-} from '../storage/api'
-import type { Overview, StoredArticle } from '../storage/types'
+} from '../server/articles/api'
+import { deleteDraft, selectReel } from '../server/drafts/api'
+import type { Overview, StoredArticle } from '../shared/types'
 import type { RootStore } from './RootStore'
 
 /** What is stored: the lists on the start page and the article that is open. */

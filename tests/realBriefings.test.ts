@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { storyChoices } from '../src/article/stories'
+import { storyChoices } from '../src/shared/stories'
 import { readPdf } from './readPdf'
 
 // Real articles are not ours to publish, so they and the expected stories stay on our computer.

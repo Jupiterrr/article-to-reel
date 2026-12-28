@@ -1,7 +1,7 @@
 // Shows the quality check scenes and Reels with known answers and counts what it gets wrong.
-import { checkFacts } from '../src/ai/checkFacts'
-import { checkOutline, checkScene } from '../src/ai/checkRules'
-import type { OutlineScene } from '../src/ai/outlineSchema'
+import { checkFacts } from '../src/server/reels/review/checkFacts'
+import { checkOutline, checkScene } from '../src/server/reels/review/checkRules'
+import type { OutlineScene } from '../src/server/reels/outlineSchema'
 import { inParallel, loadArticles, options, readJson, save, share } from './shared'
 
 type Case = {

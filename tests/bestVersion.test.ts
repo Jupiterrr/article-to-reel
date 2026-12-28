@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
-import { betterOf } from '../src/ai/bestVersion'
-import type { Problem } from '../src/ai/reviewOutline'
+import { betterOf } from '../src/server/reels/review/bestVersion'
+import type { Problem } from '../src/server/reels/review/reviewOutline'
 
 const version = (name: string, problems: number) => ({
   name,

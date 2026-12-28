@@ -1,9 +1,9 @@
-import type { Angle } from '../src/ai/angle'
-import { betterOf, MOST_REVIEWS } from '../src/ai/bestVersion'
-import { writerInstructions } from '../src/ai/formGuide'
-import { fixOutline, reviewOutline, type Version } from '../src/ai/reviewOutline'
-import { writeOutline } from '../src/ai/writeOutline'
-import type { Article } from '../src/article/article'
+import type { Angle } from '../src/shared/angle'
+import { betterOf, MOST_REVIEWS } from '../src/server/reels/review/bestVersion'
+import { writerInstructions } from '../src/server/reels/formGuide'
+import { fixOutline, reviewOutline, type Version } from '../src/server/reels/review/reviewOutline'
+import { writeOutline } from '../src/server/reels/write/writeOutline'
+import type { Article } from '../src/shared/article'
 
 /** The version that the app would show. */
 export const finalVersion = (versions: Version[]) => versions.reduce(betterOf<Version>)

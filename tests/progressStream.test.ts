@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
-import { progressStream } from '../src/generation/progressStream'
-import type { Status } from '../src/generation/work'
+import { progressStream } from '../src/server/reels/progressStream'
+import type { Status } from '../src/shared/work'
 
 const status = (ready: number): Status => ({ isCreating: true, plan: null, reels: {}, planned: 2, ready })
 
