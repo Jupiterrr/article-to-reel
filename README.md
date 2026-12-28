@@ -2,6 +2,10 @@
 
 A web app that turns a The Pioneer article into draft Instagram Reels: import the article as PDF, choose one of up to 4 suggested Reels, then edit it and play it in an Instagram-like preview.
 
+[![Demo video: two Reels made from one story, next to an Instagram-like preview](docs/demo.png)](docs/demo.mp4)
+
+**[Watch the demo video](docs/demo.mp4)** (1:42 min, German captions, no sound)
+
 Architecture, AI system design and trade-offs: **[Dokumentation.md](Dokumentation.md)** (German)
 
 ## Requirements
